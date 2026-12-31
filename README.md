@@ -1,0 +1,48 @@
+# Relevé Arbitrage 75
+
+Application Windows qui lit tes matchs arbitrés sur IHand et remplit le relevé de frais du Comité 75, en PDF (signé si tu veux) et en Excel. Application non officielle.
+
+## Démarrer
+
+```bash
+npm install
+npm start              # ouvre l'application (sous WSL, il faut WSLg)
+npm run package:win    # crée release/ReleveArbitrage75-1.0.0.exe, sans installation
+```
+
+L'exécutable n'est pas signé. Au premier lancement, Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires*, puis *Exécuter quand même*.
+
+## Règles appliquées
+
+- Matchs de la section « Désignations passées », fonction « Arbitre », dont le coup d'envoi a eu lieu. Ni OTM, ni désignations futures.
+- 40 € + 10 € de déplacement (modifiables). Le déplacement n'est compté qu'une fois si les matchs ont lieu le même jour, dans le même gymnase, avec au plus 3 h entre deux coups d'envoi (`ECART_MAX_MINUTES` dans `shared/montants.ts`).
+- Un match déjà mis dans un relevé est décoché. Annuler ce relevé le rend à nouveau déclarable.
+- Les matchs non joués ne sont pas signalés par IHand : c'est à l'arbitre de les décocher.
+- Les suivis ne sont pas encore pris en charge. Quand ils le seront, la formule du total de l'Excel devra aussi couvrir leur section.
+
+## Données
+
+Tout reste sur l'ordinateur, dans `%APPDATA%\Relevé Arbitrage 75\donnees.json`, séparé par compte IHand. Mot de passe (si « Rester connecté ») et signature sont chiffrés par Windows (DPAPI). L'application ne communique qu'avec IHand.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `shared/` | Montants, périodes et types, communs aux deux côtés |
+| `electron/` | `ihand-pages.ts` (lecture des pages), `ihand.ts` (navigation), `excel.ts`, `page-pdf.ts`, `stockage.ts`, `main.ts` |
+| `src/` | Interface Angular Material |
+| `assets/` | Formulaire vierge et logo du Comité 75 |
+| `tests/` | Tests, et réplique d'IHand avec des données fictives |
+
+## Tester
+
+```bash
+npm test               # règles, lecture des pages, documents
+npm run test:e2e       # parcours complet sur la réplique (sous Linux sans écran : xvfb-run -a npm run test:e2e)
+npm run replique       # puis : IHAND_URL=http://127.0.0.1:4599 npm start (demo / demo)
+```
+
+## Si quelque chose change
+
+- **IHand** : l'application s'arrête avec un message plutôt que de produire un relevé incomplet. Adapter `electron/ihand-pages.ts`.
+- **Formulaire du Comité** : remplacer `assets/releve-vierge.xlsx`, puis revoir les adresses de cellules dans `electron/excel.ts` et la page de `electron/page-pdf.ts`.

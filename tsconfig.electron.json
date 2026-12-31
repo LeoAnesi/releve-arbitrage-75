@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "skipLibCheck": true,
+    "noImplicitReturns": true,
+    "noEmit": true
+  },
+  "include": ["electron", "shared", "tests/*.ts", "src/app/signature-image.ts"]
+}

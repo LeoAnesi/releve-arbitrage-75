@@ -1,0 +1,49 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+
+  > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+}
+
+h1 {
+  margin: 0;
+  font: var(--mat-sys-title-large);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font: var(--mat-sys-title-medium);
+}
+
+.compte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progression {
+  height: 4px;
+}
+
+.message {
+  min-height: 20px;
+  margin: 8px 24px;
+}
+
+.connexion {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+  margin: 32px auto;
+
+  p {
+    margin: 0 0 8px;
+  }
+}

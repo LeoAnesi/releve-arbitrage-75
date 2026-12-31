@@ -1,0 +1,72 @@
+<div class="periode">
+  <mat-button-toggle-group aria-label="Période" hideSingleSelectionIndicator [disabled]="session.occupe()" [value]="raccourci()" (change)="choisir($event.value)">
+    <mat-button-toggle value="mois">Ce mois-ci</mat-button-toggle>
+    <mat-button-toggle value="moisDernier">Le mois dernier</mat-button-toggle>
+    <mat-button-toggle value="saison">Toute la saison</mat-button-toggle>
+    <mat-button-toggle value="libre">Personnalisée</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>Du … au …</mat-label>
+    <mat-date-range-input [rangePicker]="calendrier">
+      <input matStartDate aria-label="Début" [ngModel]="debut()" (ngModelChange)="debut.set($event)" (dateInput)="raccourci.set('libre')" />
+      <input matEndDate aria-label="Fin" [ngModel]="fin()" (ngModelChange)="fin.set($event)" (dateInput)="raccourci.set('libre')" />
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="calendrier" />
+    <mat-date-range-picker #calendrier />
+  </mat-form-field>
+  <button matButton="outlined" (click)="recuperer()" [disabled]="session.occupe() || !periodeValide()">Récupérer les matchs</button>
+</div>
+
+@if (periodeLue(); as periode) {
+  <p>
+    @if (lignes().length) {
+      Matchs arbitrés du {{ periode.debut | date: 'dd/MM/yyyy' }} au {{ periode.fin | date: 'dd/MM/yyyy' }}. IHand ne signale pas les matchs non joués : décoche-les.
+      @if (declares()) {
+        <br />{{ declares() }} {{ declares() > 1 ? 'matchs ont déjà été déclarés et sont décochés' : 'match a déjà été déclaré et est décoché' }}.
+      }
+    } @else {
+      Aucun match arbitré du {{ periode.debut | date: 'dd/MM/yyyy' }} au {{ periode.fin | date: 'dd/MM/yyyy' }}.
+    }
+  </p>
+}
+
+@if (lignes().length) {
+  <div class="tableau">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lecteur">Retenu</span></th>
+          <th>Date</th>
+          <th>Rencontre</th>
+          <th>Compétition</th>
+          <th>Lieu</th>
+          <th class="montant">Montant (€)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of lignes(); track l.id) {
+          <tr [class.ecarte]="!l.retenu">
+            <td><mat-checkbox [checked]="l.retenu" (change)="modifier(l.id, { retenu: $event.checked })" [aria-label]="'Retenir ' + l.rencontre" /></td>
+            <td class="date">
+              {{ l.date | date: 'EEE dd/MM/yyyy' }}<br />{{ l.heure }}
+              @if (l.dejaDeclare) {
+                <br /><strong>Déjà déclaré</strong>
+              }
+            </td>
+            <td><input [value]="l.rencontre" (change)="modifier(l.id, { rencontre: $any($event.target).value })" aria-label="Rencontre" /></td>
+            <td><input [value]="l.competition" (change)="modifier(l.id, { competition: $any($event.target).value })" aria-label="Compétition" /></td>
+            <td><input [class.manquant]="!l.lieu" [value]="l.lieu" placeholder="Lieu à compléter" (change)="modifier(l.id, { lieu: $any($event.target).value })" aria-label="Lieu" /></td>
+            <td class="montant"><input #montant type="number" min="0" step="1" [value]="montants().get(l.id)" (change)="modifierMontant(l.id, montant)" aria-label="Montant" /></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <footer>
+    <span>
+      {{ aDeclarer().length }} {{ aDeclarer().length > 1 ? 'matchs retenus' : 'match retenu' }}@if (sansLieu()) {<span class="erreur">, dont {{ sansLieu() }} sans lieu : vérifie aussi leur déplacement</span>}
+    </span>
+    <strong>Total : {{ total() | currency: 'EUR' }}</strong>
+    <button matButton="filled" (click)="voirApercu()" [disabled]="session.occupe() || !aDeclarer().length">Voir l'aperçu</button>
+  </footer>
+}

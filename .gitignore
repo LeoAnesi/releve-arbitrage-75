@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+.angular/
+.env
+.env.*
+*:Zone.Identifier
+handoff-*.md

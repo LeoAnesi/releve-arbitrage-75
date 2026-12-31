@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  padding: 20px 24px;
+}
+
+.periode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+mat-form-field {
+  width: 300px;
+}
+
+.tableau {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 8px;
+  text-align: left;
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+td {
+  padding: 4px 8px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.date {
+  white-space: nowrap;
+}
+
+.montant {
+  width: 100px;
+  text-align: right;
+}
+
+td input:not([type='checkbox']) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+
+  &:hover {
+    border-color: var(--mat-sys-outline-variant);
+  }
+
+  &:focus {
+    border-color: var(--mat-sys-primary);
+    outline: 1px solid var(--mat-sys-primary);
+  }
+
+  &.manquant {
+    border-color: var(--mat-sys-error);
+  }
+
+  &[type='number'] {
+    text-align: right;
+  }
+}
+
+.ecarte {
+  color: var(--mat-sys-on-surface-variant);
+
+  input {
+    text-decoration: line-through;
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  position: sticky;
+  bottom: 0;
+  background: var(--mat-sys-surface);
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  > :first-child {
+    margin-right: auto;
+  }
+
+  strong {
+    font: var(--mat-sys-title-medium);
+  }
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,64 @@
+{
+  "name": "releve-arbitrage",
+  "productName": "Relevé Arbitrage 75",
+  "version": "1.0.0",
+  "description": "Relevé de frais d'arbitrage du Comité 75 à partir d'IHand (application non officielle)",
+  "author": "Léo Anesi",
+  "private": true,
+  "main": "dist/main.cjs",
+  "scripts": {
+    "ng": "ng",
+    "build": "npm run types && ng build && node scripts/build-electron.mjs",
+    "types": "tsc -p tsconfig.electron.json",
+    "start": "npm run build && electron .",
+    "replique": "node tests/replique.mjs",
+    "test": "vitest run --dir tests",
+    "test:e2e": "npm run build && node tests/e2e.mjs",
+    "package:win": "npm run build && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "fr.anesi.releve-arbitrage-75",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icone.png"
+    },
+    "portable": {
+      "artifactName": "ReleveArbitrage75-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cdk": "^22.3.6",
+    "@angular/cli": "^22.3.2",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/material": "^22.3.6",
+    "@angular/platform-browser": "^22.3.0",
+    "@types/node": "^26.6.12",
+    "@xmldom/xmldom": "^0.9.12",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.8.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2"
+  }
+}

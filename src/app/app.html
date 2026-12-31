@@ -1,0 +1,47 @@
+<header>
+  <div>
+    <h1>Relevé Arbitrage 75</h1>
+    <span class="doux">Application non officielle</span>
+  </div>
+  @if (session.arbitre(); as arbitre) {
+    <div class="compte">
+      <span>{{ arbitre.nom }}@if (arbitre.club) {<span class="doux">, {{ arbitre.club }}</span>}</span>
+      <button matButton (click)="deconnecter()" [disabled]="session.occupe()">Se déconnecter</button>
+    </div>
+  }
+</header>
+
+<div class="progression">
+  @if (session.occupe()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Action en cours" />
+  }
+</div>
+
+<p class="message" role="status" [class.erreur]="session.message()?.erreur">{{ session.message()?.texte }}</p>
+
+@if (session.arbitre(); as arbitre) {
+  @for (compte of [arbitre.compte]; track compte) {
+    <mat-tab-group animationDuration="0">
+      <mat-tab label="Nouveau relevé"><app-recap /></mat-tab>
+      <mat-tab label="Relevés enregistrés"><app-releves /></mat-tab>
+      <mat-tab label="Réglages"><app-reglages /></mat-tab>
+    </mat-tab-group>
+  }
+} @else if (pret()) {
+  <form class="connexion" (ngSubmit)="connecter()">
+    <h2>Connexion à IHand</h2>
+    <mat-form-field>
+      <mat-label>Identifiant</mat-label>
+      <input matInput name="identifiant" autocomplete="username" required [(ngModel)]="identifiant" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Mot de passe</mat-label>
+      <input matInput name="motDePasse" type="password" autocomplete="current-password" required [(ngModel)]="motDePasse" />
+    </mat-form-field>
+    @if (session.chiffrement()) {
+      <mat-checkbox name="memoriser" [(ngModel)]="memoriser">Rester connecté sur cet ordinateur</mat-checkbox>
+      <p class="doux">Ton mot de passe est alors gardé ici, chiffré par Windows.</p>
+    }
+    <button matButton="filled" [disabled]="session.occupe() || !identifiant().trim() || !motDePasse()">Se connecter</button>
+  </form>
+}
