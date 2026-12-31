@@ -34,6 +34,11 @@ import { Session, api } from './session';
           <input matInput name="deplacement" type="number" min="0" [(ngModel)]="deplacement" />
           <span matTextSuffix>&nbsp;€</span>
         </mat-form-field>
+        <mat-form-field>
+          <mat-label>Match non joué</mat-label>
+          <input matInput name="nonJoue" type="number" min="0" [(ngModel)]="nonJoue" />
+          <span matTextSuffix>&nbsp;€</span>
+        </mat-form-field>
         <button matButton="filled" [disabled]="session.occupe() || !valide()">Enregistrer</button>
       </form>
       <p class="doux">IHand ne donne ici que les matchs de la saison en cours.</p>
@@ -66,12 +71,14 @@ export class EcranReglages {
   protected readonly saison = signal<number | 'auto'>(this.session.reglages().saison ?? 'auto');
   protected readonly indemnite = signal<number | null>(this.session.reglages().tarifs.indemnite);
   protected readonly deplacement = signal<number | null>(this.session.reglages().tarifs.deplacement);
-  protected readonly valide = computed(() => [this.indemnite(), this.deplacement()].every((n) => n !== null && n >= 0));
+  protected readonly nonJoue = signal<number | null>(this.session.reglages().tarifs.nonJoue);
+  protected readonly valide = computed(() => [this.indemnite(), this.deplacement(), this.nonJoue()].every((n) => n !== null && n >= 0));
 
   protected enregistrer(): void {
     void this.session.executer('', async () => {
       const saison = this.saison();
-      const reglages = { saison: saison === 'auto' ? null : saison, tarifs: { indemnite: this.indemnite()!, deplacement: this.deplacement()! } };
+      const tarifs = { indemnite: this.indemnite()!, deplacement: this.deplacement()!, nonJoue: this.nonJoue()! };
+      const reglages = { saison: saison === 'auto' ? null : saison, tarifs };
       await api.enregistrerReglages(reglages);
       this.session.reglages.set(reglages);
       this.session.dire('Réglages enregistrés.');

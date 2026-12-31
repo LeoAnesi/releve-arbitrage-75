@@ -46,7 +46,7 @@ const saisonActive = () => stockage.reglages().saison ?? saisonDe(new Date());
 
 function contenuDe({ lignes, periode }: DemandeReleve): ContenuReleve {
   verifierPeriode(periode);
-  if (!lignes.length) throw new Error('Coche au moins un match.');
+  if (!lignes.length) throw new Error('Choisis au moins un match à déclarer.');
   for (const l of lignes) {
     if (!ISO.test(l.date) || !/^\d{2}:\d{2}$/.test(l.heure) || !Number.isFinite(l.montant) || l.montant < 0) {
       throw new Error(`Date, heure ou montant invalide pour « ${l.rencontre} ».`);
@@ -104,13 +104,13 @@ const api: Api = {
     verifierPeriode(periode);
     const matchs = await lireMatchs(periode);
     const declares = new Set(stockage.releves(compteActif().compte).flatMap((r) => r.matchs));
-    return matchs.map((m) => ({ ...m, dejaDeclare: declares.has(m.id), retenu: !declares.has(m.id), montantManuel: null }));
+    return matchs.map((m) => ({ ...m, dejaDeclare: declares.has(m.id), statut: declares.has(m.id) ? 'ignore' : 'joue', montantManuel: null }));
   },
   async enregistrerReglages(r) {
-    const { indemnite, deplacement } = r.tarifs;
-    if (![indemnite, deplacement].every((n) => Number.isFinite(n) && n >= 0)) throw new Error('Les tarifs doivent être des montants positifs.');
+    const { indemnite, deplacement, nonJoue } = r.tarifs;
+    if (![indemnite, deplacement, nonJoue].every((n) => Number.isFinite(n) && n >= 0)) throw new Error('Les tarifs doivent être des montants positifs.');
     if (r.saison !== null && !(Number.isInteger(r.saison) && r.saison >= 2000 && r.saison <= 2100)) throw new Error("La saison n'est pas valide.");
-    stockage.definirReglages({ tarifs: { indemnite, deplacement }, saison: r.saison });
+    stockage.definirReglages({ tarifs: { indemnite, deplacement, nonJoue }, saison: r.saison });
   },
   async signature() {
     return stockage.signature(compteActif().compte);

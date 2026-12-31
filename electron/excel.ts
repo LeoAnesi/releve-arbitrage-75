@@ -2,7 +2,8 @@ import { DOMParser, XMLSerializer, type Document, type Element } from '@xmldom/x
 import JSZip from 'jszip';
 import { total } from '../shared/montants';
 import { dateFr, libellePeriode } from '../shared/periode';
-import { titreSection, type ContenuReleve } from './contenu';
+import type { LigneReleve } from '../shared/types';
+import { titreJoues, titreNonJoues, type ContenuReleve } from './contenu';
 
 /*
  * Remplit le formulaire vierge du Comité 75 (assets/releve-vierge.xlsx) en ne touchant que
@@ -10,8 +11,10 @@ import { titreSection, type ContenuReleve } from './contenu';
  * Les adresses ci-dessous sont celles de ce formulaire : à revoir si le Comité le change.
  */
 const FEUILLE = 'xl/worksheets/sheet1.xml';
-const PREMIERE = 19;
-const DERNIERE = 30;
+/** Ligne de titre de chaque section, et nombre de lignes vierges dessous. */
+const JOUES = { titre: 18, lignes: 12 };
+const NON_JOUES = { titre: 31, lignes: 2 };
+const SUIVIS = { titre: 34, lignes: 4 };
 const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 
 const numeroDeSerie = (iso: string) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.UTC(1899, 11, 30)) / 86_400_000);
@@ -66,28 +69,46 @@ class Feuille {
     return c;
   }
 
-  /** Insère n lignes vides sous la ligne `modele`, dont elles reprennent le style. */
-  inserer(modele: number, n: number): void {
-    const avant = modele + 1;
+  /** Insère sous la ligne `apres` n lignes vides qui reprennent le style de la ligne `modele`. */
+  inserer(apres: number, n: number, modele: number): void {
+    const trouver = (l: number) => this.lignes().find((r) => r.getAttribute('r') === String(l))!;
+    const source = trouver(modele);
+    const precedente = trouver(apres);
+    this.decalerApres(apres, n);
+    const suivante = precedente.nextSibling;
+    for (let i = 1; i <= n; i++) {
+      const copie = source.cloneNode(true) as Element;
+      copie.setAttribute('r', String(apres + i));
+      for (const c of Array.from(copie.getElementsByTagNameNS(NS, 'c'))) {
+        this.vider(c).setAttribute('r', c.getAttribute('r')!.replace(/\d+/, String(apres + i)));
+      }
+      precedente.parentNode!.insertBefore(copie, suivante);
+    }
+  }
+
+  /** Supprime n lignes à partir de `premiere`, avec leurs fusions, et remonte la suite. */
+  supprimer(premiere: number, n: number): void {
+    const supprimee = (l: number) => l >= premiere && l < premiere + n;
+    for (const r of this.lignes()) if (supprimee(Number(r.getAttribute('r')))) r.parentNode!.removeChild(r);
+    // Toutes les fusions du tableau tiennent sur une seule ligne.
+    for (const m of this.fusions()) if (supprimee(Number(/\d+/.exec(m.getAttribute('ref')!)![0]))) m.parentNode!.removeChild(m);
+    this.doc.getElementsByTagNameNS(NS, 'mergeCells')[0].setAttribute('count', String(this.fusions().length));
+    this.decalerApres(premiere + n - 1, -n);
+  }
+
+  private fusions(): Element[] {
+    return Array.from(this.doc.getElementsByTagNameNS(NS, 'mergeCell'));
+  }
+
+  /** Décale de n toutes les lignes situées sous `ligne`. */
+  private decalerApres(ligne: number, n: number): void {
     for (const r of this.lignes()) {
       const l = Number(r.getAttribute('r'));
-      if (l < avant) continue;
+      if (l <= ligne) continue;
       r.setAttribute('r', String(l + n));
-      for (const c of Array.from(r.getElementsByTagNameNS(NS, 'c'))) c.setAttribute('r', decaler(c.getAttribute('r')!, avant, n));
+      for (const c of Array.from(r.getElementsByTagNameNS(NS, 'c'))) c.setAttribute('r', decaler(c.getAttribute('r')!, ligne + 1, n));
     }
-    for (const m of Array.from(this.doc.getElementsByTagNameNS(NS, 'mergeCell'))) {
-      m.setAttribute('ref', decaler(m.getAttribute('ref')!, avant, n));
-    }
-    const source = this.lignes().find((r) => r.getAttribute('r') === String(modele))!;
-    const suivante = source.nextSibling;
-    for (let i = 0; i < n; i++) {
-      const copie = source.cloneNode(true) as Element;
-      copie.setAttribute('r', String(avant + i));
-      for (const c of Array.from(copie.getElementsByTagNameNS(NS, 'c'))) {
-        this.vider(c).setAttribute('r', c.getAttribute('r')!.replace(/\d+/, String(avant + i)));
-      }
-      source.parentNode!.insertBefore(copie, suivante);
-    }
+    for (const m of this.fusions()) m.setAttribute('ref', decaler(m.getAttribute('ref')!, ligne + 1, n));
   }
 }
 
@@ -95,26 +116,42 @@ export async function genererExcel(vierge: Uint8Array, contenu: ContenuReleve): 
   const zip = await JSZip.loadAsync(vierge);
   const doc = new DOMParser().parseFromString(await zip.file(FEUILLE)!.async('string'), 'text/xml');
   const f = new Feuille(doc);
-  const { lignes, saison } = contenu;
+  const { lignes, saison, tarifs } = contenu;
+  const joues = lignes.filter((l) => l.joue);
+  const nonJoues = lignes.filter((l) => !l.joue);
 
-  const ajout = Math.max(0, lignes.length - (DERNIERE - PREMIERE + 1));
-  if (ajout) f.inserer(DERNIERE, ajout);
+  // Seules les lignes utiles restent. De bas en haut : les adresses du formulaire restent valables.
+  f.supprimer(SUIVIS.titre, SUIVIS.lignes + 1);
+  f.supprimer(NON_JOUES.titre + 1, NON_JOUES.lignes);
+  if (nonJoues.length) f.inserer(NON_JOUES.titre, nonJoues.length, JOUES.titre + 1);
+  else f.supprimer(NON_JOUES.titre, 1);
+  const enTrop = JOUES.lignes - joues.length;
+  if (enTrop < 0) f.inserer(JOUES.titre + JOUES.lignes, -enTrop, JOUES.titre + 1);
+  else if (!joues.length) f.supprimer(JOUES.titre, JOUES.lignes + 1);
+  else if (enTrop) f.supprimer(JOUES.titre + joues.length + 1, enTrop);
 
   f.ecrire('C13', `SAISON ${saison}/${saison + 1}`);
   f.ecrire('G13', libellePeriode(contenu.periode));
   f.ecrire('D15', contenu.arbitre);
-  f.ecrire('B18', titreSection(contenu.tarifs));
-  lignes.forEach((m, i) => {
-    const l = PREMIERE + i;
-    f.ecrire(`B${l}`, m.rencontre);
-    f.ecrire(`C${l}`, m.competition);
-    f.ecrire(`D${l}`, numeroDeSerie(m.date));
-    f.ecrire(`E${l}`, fractionDeJour(m.heure));
-    f.ecrire(`F${l}`, m.lieu);
-    f.ecrire(`G${l}`, m.montant);
-  });
-  f.formule(`G${39 + ajout}`, `SUM(G${PREMIERE}:G${DERNIERE + ajout})`, total(lignes));
-  f.ecrire(`H${42 + ajout}`, dateFr(contenu.date));
+  let ligne = JOUES.titre;
+  const ecrireSection = (titre: string, matchs: LigneReleve[]) => {
+    if (!matchs.length) return;
+    f.ecrire(`B${ligne++}`, titre);
+    for (const m of matchs) {
+      f.ecrire(`B${ligne}`, m.rencontre);
+      f.ecrire(`C${ligne}`, m.competition);
+      f.ecrire(`D${ligne}`, numeroDeSerie(m.date));
+      f.ecrire(`E${ligne}`, fractionDeJour(m.heure));
+      f.ecrire(`F${ligne}`, m.lieu);
+      f.ecrire(`G${ligne}`, m.montant);
+      ligne++;
+    }
+  };
+  ecrireSection(titreJoues(tarifs), joues);
+  ecrireSection(titreNonJoues(tarifs), nonJoues);
+  // `ligne` est maintenant celle du total. Le titre entre les deux sections est vide en colonne G.
+  f.formule(`G${ligne}`, `SUM(G${JOUES.titre + 1}:G${ligne - 1})`, total(lignes));
+  f.ecrire(`H${ligne + 3}`, dateFr(contenu.date));
 
   zip.file(FEUILLE, new XMLSerializer().serializeToString(doc));
   return zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });

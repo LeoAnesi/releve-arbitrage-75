@@ -77,7 +77,11 @@ export const stockage = {
       else delete d.connexion;
     });
   },
-  reglages: () => lire().reglages,
+  /** Complète les réglages enregistrés par une version qui ne connaissait pas tous les tarifs. */
+  reglages(): Reglages {
+    const { saison, tarifs } = lire().reglages;
+    return { saison, tarifs: { ...REGLAGES_PAR_DEFAUT.tarifs, ...tarifs } };
+  },
   definirReglages: (r: Reglages) => modifier((d) => (d.reglages = r)),
   signature: (compte: string) => dechiffrer(lire().comptes[compte]?.signature),
   definirSignature(compte: string, image: string | null): void {

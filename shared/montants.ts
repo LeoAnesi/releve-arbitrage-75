@@ -14,27 +14,29 @@ const chrono = (a: Match, b: Match) => `${a.date} ${a.heure}`.localeCompare(`${b
 
 /**
  * Montant de chaque ligne, par identifiant. Le déplacement n'est dû qu'au premier de plusieurs
- * matchs enchaînés. Un match décoché (non joué) ne compte pas dans l'enchaînement, sauf s'il a
- * déjà été déclaré : son déplacement a alors été payé.
+ * matchs enchaînés. Les 10 € d'un match non joué sont ce déplacement : ils suivent la même règle.
+ * Un match ignoré ne compte pas dans l'enchaînement, sauf s'il a déjà été déclaré : son
+ * déplacement a alors été payé.
  */
 export function calculerMontants(lignes: LigneRecap[], tarifs: Tarifs): Map<string, number> {
   const montants = new Map<string, number>();
   let precedent: LigneRecap | null = null;
   for (const l of [...lignes].sort(chrono)) {
     const enchaine = precedent !== null && senchainent(precedent, l);
-    montants.set(l.id, l.montantManuel ?? tarifs.indemnite + (enchaine ? 0 : tarifs.deplacement));
-    if (l.retenu || l.dejaDeclare) precedent = l;
+    const calcule = l.statut === 'nonJoue' ? (enchaine ? 0 : tarifs.nonJoue) : tarifs.indemnite + (enchaine ? 0 : tarifs.deplacement);
+    montants.set(l.id, l.montantManuel ?? calcule);
+    if (l.statut !== 'ignore' || l.dejaDeclare) precedent = l;
   }
   return montants;
 }
 
-/** Les lignes retenues, avec leur montant, dans l'ordre du document. */
+/** Les lignes à déclarer, avec leur montant, dans l'ordre chronologique. */
 export function lignesDuReleve(lignes: LigneRecap[], tarifs: Tarifs): LigneReleve[] {
   const montants = calculerMontants(lignes, tarifs);
   return lignes
-    .filter((l) => l.retenu)
+    .filter((l) => l.statut !== 'ignore')
     .sort(chrono)
-    .map(({ retenu: _r, dejaDeclare: _d, montantManuel: _m, ...match }) => ({ ...match, montant: montants.get(match.id)! }));
+    .map(({ statut, dejaDeclare: _d, montantManuel: _m, ...match }) => ({ ...match, joue: statut === 'joue', montant: montants.get(match.id)! }));
 }
 
 export const total = (lignes: { montant: number }[]) => lignes.reduce((s, l) => s + l.montant, 0);

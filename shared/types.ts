@@ -7,6 +7,8 @@ export interface Periode {
 export interface Tarifs {
   indemnite: number;
   deplacement: number;
+  /** Indemnité d'un match non joué. */
+  nonJoue: number;
 }
 
 export interface Reglages {
@@ -15,7 +17,7 @@ export interface Reglages {
   saison: number | null;
 }
 
-export const REGLAGES_PAR_DEFAUT: Reglages = { tarifs: { indemnite: 40, deplacement: 10 }, saison: null };
+export const REGLAGES_PAR_DEFAUT: Reglages = { tarifs: { indemnite: 40, deplacement: 10, nonJoue: 10 }, saison: null };
 
 export interface Arbitre {
   /** Forme du relevé : NOM PRENOM */
@@ -36,14 +38,18 @@ export interface Match {
   lieu: string;
 }
 
+/** Choisi à la main : IHand ne signale pas les matchs non joués. « ignore » = ne pas déclarer. */
+export type Statut = 'joue' | 'nonJoue' | 'ignore';
+
 export interface LigneRecap extends Match {
-  retenu: boolean;
+  statut: Statut;
   dejaDeclare: boolean;
   /** Montant saisi à la main ; null = calculé. */
   montantManuel: number | null;
 }
 
 export interface LigneReleve extends Match {
+  joue: boolean;
   montant: number;
 }
 

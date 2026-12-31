@@ -1,20 +1,26 @@
 import { total } from '../shared/montants';
 import { dateFr, libellePeriode } from '../shared/periode';
-import { titreSection, type ContenuReleve } from './contenu';
+import type { LigneReleve } from '../shared/types';
+import { titreJoues, titreNonJoues, type ContenuReleve } from './contenu';
 
 const echapper = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const euros = (n: number) => `${n.toFixed(2).replace('.', ',')} €`;
-const vides = (n: number) => '<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(Math.max(0, n));
 
-/** Le relevé en HTML A4, fidèle au formulaire du Comité 75. Sert à l'aperçu et au PDF. */
-export function pageReleve(c: ContenuReleve, logo: string, signature: string | null): string {
+/** Une section du tableau ; rien du tout si elle n'a aucun match. */
+function section(classe: string, titre: string, lignes: LigneReleve[]): string {
   const e = echapper;
-  const lignes = c.lignes
+  if (!lignes.length) return '';
+  return `<tr class="${classe}"><th colspan="7">${e(titre)}</th></tr>${lignes
     .map(
       (m) => `<tr><td>${e(m.rencontre)}</td><td>${e(m.competition)}</td><td class="d">${dateFr(m.date)}</td><td class="d">${e(m.heure)}</td>
 <td class="c">${e(m.lieu)}</td><td class="d">${euros(m.montant)}</td><td></td></tr>`,
     )
-    .join('');
+    .join('')}`;
+}
+
+/** Le relevé en HTML A4, fidèle au formulaire du Comité 75. Sert à l'aperçu et au PDF. */
+export function pageReleve(c: ContenuReleve, logo: string, signature: string | null): string {
+  const e = echapper;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Relevé de frais d'arbitrage</title><style>
 @page { size: A4; margin: 10mm 9mm; }
 * { box-sizing: border-box; }
@@ -32,7 +38,7 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 td, th { border: .25mm solid #000080; padding: .7mm; height: 4.9mm; font-weight: normal; overflow-wrap: anywhere; }
 tr { break-inside: avoid; }
 .d { text-align: right; } .c { text-align: center; }
-.senior th { background: #ccccff; font-weight: bold; } .nonjoues th { background: #c0c0c0; font-weight: bold; } .suivis th { background: #99cc00; font-weight: bold; }
+.senior th { background: #ccccff; font-weight: bold; } .nonjoues th { background: #c0c0c0; font-weight: bold; }
 .fin { break-inside: avoid; }
 .total { display: flex; justify-content: flex-end; font-weight: bold; }
 .total div { border: .25mm solid #000080; border-top: 0; padding: 1mm; }
@@ -51,10 +57,8 @@ tr { break-inside: avoid; }
 <div class="arbitre"><span>Arbitre :</span><span>${e(c.arbitre)}</span></div>
 <table><colgroup><col style="width:29%"><col style="width:28%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:13%"><col style="width:7.5%"><col style="width:6.5%"></colgroup>
 <tr><th>RENCONTRE ARBITRÉE</th><th>COMPÉTITION</th><th>DATE</th><th>HEURE</th><th>LIEU</th><th style="font-size:6.5pt">MONTANT</th><th style="font-size:5.5pt">ACCORD CDA</th></tr>
-<tr class="senior"><th colspan="7">${e(titreSection(c.tarifs))}</th></tr>
-${lignes}${vides(12 - c.lignes.length)}
-<tr class="nonjoues"><th colspan="7">RENCONTRES NON JOUÉES TOUTES CATÉGORIES - Indemnité 10€</th></tr>${vides(2)}
-<tr class="suivis"><th colspan="7">SUIVIS 40€</th></tr>${vides(4)}
+${section('senior', titreJoues(c.tarifs), c.lignes.filter((l) => l.joue))}
+${section('nonjoues', titreNonJoues(c.tarifs), c.lignes.filter((l) => !l.joue))}
 </table>
 <div class="fin">
 <div class="total"><div style="width:19.5%;text-align:center">TOTAL Á PAYER</div><div style="width:14%;text-align:right;border-left:0">${euros(total(c.lignes))}</div></div>

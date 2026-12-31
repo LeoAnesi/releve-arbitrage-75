@@ -62,14 +62,18 @@ try {
   await page.getByText('dont 1 sans lieu').waitFor();
   await capturer(page, '2-recap');
 
-  // Premier match non joué : le déplacement passe au suivant.
-  await page.getByLabel('Retenir PREMIER HB - SUIVANT HB').uncheck();
+  // Premier match à ne pas déclarer : le déplacement passe au suivant. Non joué : il garde le déplacement.
+  const statut = page.getByLabel('Statut de PREMIER HB - SUIVANT HB');
+  assert.equal(await statut.inputValue(), 'joue');
+  await statut.selectOption('Ne pas déclarer');
   await attendre(montants, ['50', '50', '50']);
-  await page.getByLabel('Retenir PREMIER HB - SUIVANT HB').check();
+  await statut.selectOption('Non joué');
+  await attendre(montants, ['50', '10', '40']);
+  await page.getByText('3 matchs à déclarer, dont 1 non joué').waitFor();
   await page.getByLabel('Lieu', { exact: true }).first().fill('Gymnase Reuilly');
   await page.getByLabel('Lieu', { exact: true }).first().blur();
   assert.equal(await page.getByText('sans lieu').count(), 0);
-  await page.getByText(/Total : 140,00/).waitFor();
+  await page.getByText(/Total : 100,00/).waitFor();
 
   // Signature : photo sur papier gris.
   await page.getByRole('tab', { name: 'Réglages' }).click();
@@ -97,7 +101,9 @@ try {
   // Aperçu, puis enregistrement signé.
   await page.getByRole('tab', { name: 'Nouveau relevé' }).click();
   await page.getByRole('button', { name: "Voir l'aperçu" }).click();
-  await page.frameLocator('iframe').getByText('140,00 €').waitFor();
+  await page.frameLocator('iframe').getByText('100,00 €').waitFor();
+  await page.frameLocator('iframe').getByText('RENCONTRES NON JOUÉES').waitFor();
+  assert.equal(await page.frameLocator('iframe').getByText('SUIVIS').count(), 0);
   await page.frameLocator('iframe').getByAltText('Signature').waitFor();
   await capturer(page, '4-apercu');
   await page.getByRole('button', { name: 'Signer et enregistrer' }).click();

@@ -11,7 +11,9 @@ export interface ContenuReleve {
   date: string;
 }
 
-export const titreSection = ({ indemnite, deplacement }: Tarifs) =>
+export const titreJoues = ({ indemnite, deplacement }: Tarifs) =>
   `ARBITRE SENIOR - Indemnité d'arbitrage ${nombre(indemnite)}€ + indemnité déplacement ${nombre(deplacement)}€`;
+
+export const titreNonJoues = ({ nonJoue }: Tarifs) => `RENCONTRES NON JOUÉES TOUTES CATÉGORIES - Indemnité ${nombre(nonJoue)}€`;
 
 const nombre = (n: number) => String(n).replace('.', ',');

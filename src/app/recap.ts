@@ -3,14 +3,13 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { firstValueFrom } from 'rxjs';
 import { calculerMontants, lignesDuReleve, total } from '../../shared/montants';
 import { periodePour, versIso, type Raccourci } from '../../shared/periode';
-import type { DemandeReleve, LigneRecap, Periode } from '../../shared/types';
+import type { DemandeReleve, LigneRecap, Periode, Statut } from '../../shared/types';
 import { Apercu, type ChoixApercu } from './apercu';
 import { Session, api } from './session';
 
@@ -18,7 +17,7 @@ const versDate = (iso: string) => new Date(`${iso}T00:00:00`);
 
 @Component({
   selector: 'app-recap',
-  imports: [CurrencyPipe, DatePipe, FormsModule, MatButtonModule, MatButtonToggleModule, MatCheckboxModule, MatDatepickerModule, MatFormFieldModule],
+  imports: [CurrencyPipe, DatePipe, FormsModule, MatButtonModule, MatButtonToggleModule, MatDatepickerModule, MatFormFieldModule],
   templateUrl: './recap.html',
   styleUrl: './recap.scss',
 })
@@ -41,6 +40,7 @@ export class EcranRecap {
   protected readonly aDeclarer = computed(() => lignesDuReleve(this.lignes(), this.session.reglages().tarifs));
   protected readonly total = computed(() => total(this.aDeclarer()));
   protected readonly sansLieu = computed(() => this.aDeclarer().filter((l) => !l.lieu.trim()).length);
+  protected readonly nonJoues = computed(() => this.aDeclarer().filter((l) => !l.joue).length);
   protected readonly declares = computed(() => this.lignes().filter((l) => l.dejaDeclare).length);
 
   constructor() {
@@ -71,6 +71,11 @@ export class EcranRecap {
     this.lignes.update((lignes) => lignes.map((l) => (l.id === id ? { ...l, ...changement } : l)));
   }
 
+  /** Un montant saisi valait pour l'ancien statut : on revient au montant calculé. */
+  protected modifierStatut(id: string, statut: Statut): void {
+    this.modifier(id, { statut, montantManuel: null });
+  }
+
   /** Un champ vidé redonne le montant calculé. */
   protected modifierMontant(id: string, champ: HTMLInputElement): void {
     const n = champ.valueAsNumber;
@@ -89,7 +94,7 @@ export class EcranRecap {
       const id = await api.enregistrer({ ...demande, signer: choix === 'signer' });
       if (!id) return;
       const declares = new Set(demande.lignes.map((l) => l.id));
-      this.lignes.update((lignes) => lignes.map((l) => (declares.has(l.id) ? { ...l, dejaDeclare: true, retenu: false } : l)));
+      this.lignes.update((lignes) => lignes.map((l) => (declares.has(l.id) ? { ...l, dejaDeclare: true, statut: 'ignore' } : l)));
       this.session.versionReleves.update((v) => v + 1);
       this.session.dire('Relevé enregistré en PDF et en Excel. Ses matchs sont maintenant marqués comme déclarés.');
       await api.ouvrir(id);

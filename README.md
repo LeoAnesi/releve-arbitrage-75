@@ -15,10 +15,12 @@ L'exécutable n'est pas signé. Au premier lancement, Windows affiche « Windows
 ## Règles appliquées
 
 - Matchs de la section « Désignations passées », fonction « Arbitre », dont le coup d'envoi a eu lieu. Ni OTM, ni désignations futures.
-- 40 € + 10 € de déplacement (modifiables). Le déplacement n'est compté qu'une fois si les matchs ont lieu le même jour, dans le même gymnase, avec au plus 3 h entre deux coups d'envoi (`ECART_MAX_MINUTES` dans `shared/montants.ts`).
-- Un match déjà mis dans un relevé est décoché. Annuler ce relevé le rend à nouveau déclarable.
-- Les matchs non joués ne sont pas signalés par IHand : c'est à l'arbitre de les décocher.
-- Les suivis ne sont pas encore pris en charge. Quand ils le seront, la formule du total de l'Excel devra aussi couvrir leur section.
+- Match joué : 40 € + 10 € de déplacement. Match non joué : 10 €. Les trois tarifs sont modifiables. Le déplacement n'est compté qu'une fois si les matchs ont lieu le même jour, dans le même gymnase, avec au plus 3 h entre deux coups d'envoi (`ECART_MAX_MINUTES` dans `shared/montants.ts`).
+- Les 10 € d'un match non joué sont considérés comme le déplacement : enchaîné à un autre match, il suit la même règle (non joué puis joué : 10 + 40 ; joué puis non joué : 50 + 0). C'est une interprétation du formulaire, à confirmer auprès du Comité.
+- Un match déjà mis dans un relevé passe sur « Ne pas déclarer ». Annuler ce relevé le rend à nouveau déclarable.
+- Les matchs non joués ne sont pas signalés par IHand : c'est à l'arbitre de l'indiquer dans le récap.
+- Le PDF et l'Excel ne montrent que les lignes et les sections utiles.
+- Les suivis ne sont pas encore pris en charge. Leur section est retirée des documents.
 
 ## Données
 
