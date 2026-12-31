@@ -1,0 +1,13 @@
+name: releve-arbitrage
+version: 1.0.0
+description: Relevé de frais d'arbitrage du Comité 75 (Electron et Angular)
+targets:
+  - claude
+dependencies:
+  apm:
+    - angular/skills/angular-developer#292159b1144a3f7c33f682d5b73e8b6e3ccd97c5
+    - ShieldNet-360/secure-vibe/skills/electron-security#eaba88102d91df65a9aa6397e8507c315c018f5e
+    - agents-inc/skills/src/skills/desktop-ipc-electron#845a1f2833eedc494bb82e3172710c06cab547a1
+    - agents-inc/skills/src/skills/desktop-testing-electron#845a1f2833eedc494bb82e3172710c06cab547a1
+  mcp: []
+includes: auto

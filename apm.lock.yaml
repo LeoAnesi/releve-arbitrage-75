@@ -1,0 +1,833 @@
+lockfile_version: '1'
+generated_at: '2026-12-31T13:09:14.072327+00:00'
+apm_version: 0.29.0
+dependencies:
+- repo_url: agents-inc/skills
+  name: desktop-ipc-electron
+  host: github.com
+  resolved_commit: 845a1f2833eedc494bb82e3172710c06cab547a1
+  resolved_ref: 845a1f2833eedc494bb82e3172710c06cab547a1
+  version: unknown
+  virtual_path: src/skills/desktop-ipc-electron
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/desktop-ipc-electron
+  - .claude/skills/desktop-ipc-electron/SKILL.md
+  - .claude/skills/desktop-ipc-electron/examples/core.md
+  - .claude/skills/desktop-ipc-electron/examples/electron-trpc.md
+  - .claude/skills/desktop-ipc-electron/examples/message-ports.md
+  - .claude/skills/desktop-ipc-electron/metadata.yaml
+  - .claude/skills/desktop-ipc-electron/reference.md
+  deployed_file_hashes:
+    .claude/skills/desktop-ipc-electron/SKILL.md: sha256:4514bb335d0b9c6b6e6475c55bc8d451ce0dd3e3a6c5f2902aac947e174b004e
+    .claude/skills/desktop-ipc-electron/examples/core.md: sha256:6bb1daa3a37b6b13551aadddeb8888cd69cbe2a4895f44ceacb51c36dffb0b48
+    .claude/skills/desktop-ipc-electron/examples/electron-trpc.md: sha256:0f15a9e9492b6755f6bed85f16ec90447289b02739772647d4d9a5c3cc4ff14d
+    .claude/skills/desktop-ipc-electron/examples/message-ports.md: sha256:3ea941da868734629be40ee398e4ec90f86213e1ec087cd2bc55e428246a86e0
+    .claude/skills/desktop-ipc-electron/metadata.yaml: sha256:6ef81c0914211209737b210fc6674f5406b7afb564f3c1747dc0a0ef37345c0a
+    .claude/skills/desktop-ipc-electron/reference.md: sha256:b8d0a03dd1e0624d622baee3714e81d32bd24fd3094ea6980da13d1a9d9a5adb
+  content_hash: sha256:59f6f6bdd720452832c34362f36264372293f0d300e5deb682b848d8dcbcd687
+- repo_url: agents-inc/skills
+  name: desktop-testing-electron
+  host: github.com
+  resolved_commit: 845a1f2833eedc494bb82e3172710c06cab547a1
+  resolved_ref: 845a1f2833eedc494bb82e3172710c06cab547a1
+  version: unknown
+  virtual_path: src/skills/desktop-testing-electron
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/desktop-testing-electron
+  - .claude/skills/desktop-testing-electron/SKILL.md
+  - .claude/skills/desktop-testing-electron/examples/core.md
+  - .claude/skills/desktop-testing-electron/examples/e2e-patterns.md
+  - .claude/skills/desktop-testing-electron/examples/mocking.md
+  - .claude/skills/desktop-testing-electron/metadata.yaml
+  - .claude/skills/desktop-testing-electron/reference.md
+  deployed_file_hashes:
+    .claude/skills/desktop-testing-electron/SKILL.md: sha256:2a8d0cbabe7690a8b05bdad5ff697fd563dbab6a5c0afa940b4ac09840f43ac3
+    .claude/skills/desktop-testing-electron/examples/core.md: sha256:4272f5975ab6116c04327a0d803d292cd4ce6f759df77bc250951e340092688b
+    .claude/skills/desktop-testing-electron/examples/e2e-patterns.md: sha256:6b7fb08d4227e12a95e626686cf756e0ae35ede618f7e474b8503243401bd02a
+    .claude/skills/desktop-testing-electron/examples/mocking.md: sha256:7e0c271b062d596785d523314880ae5fc127a6d4bc247c96c82d8c40c41c2e94
+    .claude/skills/desktop-testing-electron/metadata.yaml: sha256:b36e9dfb15feffa6d80e1ce2b154f5143d8628279cfb1659c7e0ad6939aa92ed
+    .claude/skills/desktop-testing-electron/reference.md: sha256:df9dc6b329f498e25f4e617ef42c2a46bc2e4b2509cba915c597a1a4dcde4a1b
+  content_hash: sha256:f1fc2b78cfd2bdb01305f3b13c02ebc1fef44c1d8a77a626dd1e7e9a48591576
+- repo_url: angular/skills
+  name: angular-developer
+  host: github.com
+  resolved_commit: 292159b1144a3f7c33f682d5b73e8b6e3ccd97c5
+  resolved_ref: 292159b1144a3f7c33f682d5b73e8b6e3ccd97c5
+  version: unknown
+  virtual_path: angular-developer
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/angular-developer
+  - .claude/skills/angular-developer/SKILL.md
+  - .claude/skills/angular-developer/references/angular-animations.md
+  - .claude/skills/angular-developer/references/angular-aria.md
+  - .claude/skills/angular-developer/references/cli.md
+  - .claude/skills/angular-developer/references/component-harnesses.md
+  - .claude/skills/angular-developer/references/component-styling.md
+  - .claude/skills/angular-developer/references/components.md
+  - .claude/skills/angular-developer/references/creating-services.md
+  - .claude/skills/angular-developer/references/data-resolvers.md
+  - .claude/skills/angular-developer/references/deferrable-views.md
+  - .claude/skills/angular-developer/references/define-routes.md
+  - .claude/skills/angular-developer/references/defining-providers.md
+  - .claude/skills/angular-developer/references/di-fundamentals.md
+  - .claude/skills/angular-developer/references/e2e-testing.md
+  - .claude/skills/angular-developer/references/effects.md
+  - .claude/skills/angular-developer/references/environment-configuration.md
+  - .claude/skills/angular-developer/references/error-boundary.md
+  - .claude/skills/angular-developer/references/hierarchical-injectors.md
+  - .claude/skills/angular-developer/references/host-elements.md
+  - .claude/skills/angular-developer/references/http-client.md
+  - .claude/skills/angular-developer/references/injection-context.md
+  - .claude/skills/angular-developer/references/inputs.md
+  - .claude/skills/angular-developer/references/lazy-loading-services.md
+  - .claude/skills/angular-developer/references/linked-signal.md
+  - .claude/skills/angular-developer/references/loading-strategies.md
+  - .claude/skills/angular-developer/references/mcp.md
+  - .claude/skills/angular-developer/references/migrations.md
+  - .claude/skills/angular-developer/references/naming-conventions.md
+  - .claude/skills/angular-developer/references/navigate-to-routes.md
+  - .claude/skills/angular-developer/references/outputs.md
+  - .claude/skills/angular-developer/references/pipes.md
+  - .claude/skills/angular-developer/references/queries-and-projection.md
+  - .claude/skills/angular-developer/references/reactive-forms.md
+  - .claude/skills/angular-developer/references/rendering-strategies.md
+  - .claude/skills/angular-developer/references/resource.md
+  - .claude/skills/angular-developer/references/route-animations.md
+  - .claude/skills/angular-developer/references/route-guards.md
+  - .claude/skills/angular-developer/references/router-lifecycle.md
+  - .claude/skills/angular-developer/references/router-testing.md
+  - .claude/skills/angular-developer/references/server-side-rendering.md
+  - .claude/skills/angular-developer/references/show-routes-with-outlets.md
+  - .claude/skills/angular-developer/references/signal-forms.md
+  - .claude/skills/angular-developer/references/signals-overview.md
+  - .claude/skills/angular-developer/references/tailwind-css.md
+  - .claude/skills/angular-developer/references/template-driven-forms.md
+  - .claude/skills/angular-developer/references/testing-fundamentals.md
+  deployed_file_hashes:
+    .claude/skills/angular-developer/SKILL.md: sha256:6e8b34fb62518f40b4988f9c4bc037896f73024786d262acf2afa6fca25ca83e
+    .claude/skills/angular-developer/references/angular-animations.md: sha256:f21b798ed93e27318527ef7e74e63ef8c71cb74ff2b010d70dbb429883f0dbd0
+    .claude/skills/angular-developer/references/angular-aria.md: sha256:c4fcaf929a564953f69f3a7d4b27b7eb63def0f7ed9719c705bb9a52e2e7995f
+    .claude/skills/angular-developer/references/cli.md: sha256:21aaff7f1365fcda9d4f7e0f5f8213a2dd3b1a413975f3886cea717d825f1b7b
+    .claude/skills/angular-developer/references/component-harnesses.md: sha256:1761d33a65ecde690ca0c57081ff9d5871cafb8ff724738ccd711b5018e2d894
+    .claude/skills/angular-developer/references/component-styling.md: sha256:c2e26771033fc4ecb211218147c0c767c0c04e8d7eab3c1ba1275d384829635b
+    .claude/skills/angular-developer/references/components.md: sha256:d183e64283e1b6a03aad38b864196ec63b0a159052c6a9c649ccb32bed6c823f
+    .claude/skills/angular-developer/references/creating-services.md: sha256:1fc1d46bd26568d07d1500d0b9ba1a2556ca4a11f4a3dc11036ae5b16dea80cc
+    .claude/skills/angular-developer/references/data-resolvers.md: sha256:c37b7cd1f3f75ec04d60706f892cf2b1bf0c8e5e60d0d05fbbdc03d437442e79
+    .claude/skills/angular-developer/references/deferrable-views.md: sha256:7893b4f99569827a6be90588c99a80a8324530a60607f0e6627004467aa484c2
+    .claude/skills/angular-developer/references/define-routes.md: sha256:6ce38f4addb65645efba78e1549085b2e6b3a23bac30858a2ad214d188b8b096
+    .claude/skills/angular-developer/references/defining-providers.md: sha256:e654c23a080c642cf7031b5cc5de1101b8c75030c15256f7e3b81b0336953c6d
+    .claude/skills/angular-developer/references/di-fundamentals.md: sha256:ed5e4004aed214429de091d2b041cfd818c77a0ebfa24c23f01ec9bac7118a78
+    .claude/skills/angular-developer/references/e2e-testing.md: sha256:fd11d930ed081ca934fe83df06c9d965257ec817ebef59b918d4d814a65feca6
+    .claude/skills/angular-developer/references/effects.md: sha256:c734d318e29f4c2d5d3e4cbd5655fb78fbb243c25af6ca46b0e832a0f4295180
+    .claude/skills/angular-developer/references/environment-configuration.md: sha256:788b62bf5e04d56343f598437f7e3fd7fdfc6efa8ec6727288dc73514b1b5a76
+    .claude/skills/angular-developer/references/error-boundary.md: sha256:d5f4790c5c33bf127538f7ec996e21fc418017c05ff2a97cac2a983f923b3a46
+    .claude/skills/angular-developer/references/hierarchical-injectors.md: sha256:52d06089b2a6be75ceb8096b02727d270a51277f123ceff2da8326673eb52d02
+    .claude/skills/angular-developer/references/host-elements.md: sha256:3b854610d8da7b895c14c6752ebbf83b16e327363a25d908a6d7d6f26ab64500
+    .claude/skills/angular-developer/references/http-client.md: sha256:b6a6c92ae71dc98b6cd0e2b840227c7743b3edf288769da3db070fa1815c1adc
+    .claude/skills/angular-developer/references/injection-context.md: sha256:4435dfcec91bd9fb68d6c318802cac1b37424d4e76452e6f0f52ed0d2b6536fb
+    .claude/skills/angular-developer/references/inputs.md: sha256:f5dcdd2a69e7e5c0aad503b4deaea5cedb682130cc699c669128b8fadcc65ba8
+    .claude/skills/angular-developer/references/lazy-loading-services.md: sha256:34f6ba9c496acadc6c117bc2825ccfae34f99dcd0bd2341c3be43b8bf74d9397
+    .claude/skills/angular-developer/references/linked-signal.md: sha256:e14567f5ebc1c39416e5abb25bc27290b67a0bece4c13af966e8df4c723a39b4
+    .claude/skills/angular-developer/references/loading-strategies.md: sha256:4eb2e243425443426d28c6f68c823d501c7b2bf64e4587c96c4c6013d57e7c93
+    .claude/skills/angular-developer/references/mcp.md: sha256:0a4bf0b350f963d9a015677bbb574e721ad8a56997ceecdbe8ecf4710b98721e
+    .claude/skills/angular-developer/references/migrations.md: sha256:d47115bccdcecd3f679578ce08a4915aee60867237b888242c0771f7d071d165
+    .claude/skills/angular-developer/references/naming-conventions.md: sha256:f0751d75d12a76ff0415124948ead5ae1a67d14a84360e64526aa8bac7d6c5d3
+    .claude/skills/angular-developer/references/navigate-to-routes.md: sha256:ea3c3d53b5db47b4f8d8b05124330e72bea92fc908d42c06aa7edb9e652b425e
+    .claude/skills/angular-developer/references/outputs.md: sha256:4d6900ff9ab90168969c3d05b67d88f69bb6a46aa4b74a8a8290ba0643c6d8dd
+    .claude/skills/angular-developer/references/pipes.md: sha256:76bd0f2f3ac9096ee511427df6ea73cab75f06a3566ab4595ba4f2ec8c0c6fc9
+    .claude/skills/angular-developer/references/queries-and-projection.md: sha256:3b3de1c3f45be52def1064ba7e06ac23710660440559713678ec3441c0ff6358
+    .claude/skills/angular-developer/references/reactive-forms.md: sha256:edfc57c191d29a1549e9aa9b4ba0d1111a9792caa65918d62967920647717121
+    .claude/skills/angular-developer/references/rendering-strategies.md: sha256:943b809eb8036192b045a1398ac0c9065bca5800e138b3691f74168ac2e2e28c
+    .claude/skills/angular-developer/references/resource.md: sha256:c3cfec3c5da209c4d42206697eb959f23211d84fc631060020e6a7b36f0c7712
+    .claude/skills/angular-developer/references/route-animations.md: sha256:0ce7cee03e4e1d43e84acb2b988b3731e52aa2af4aae183eccef69fd5cee0b85
+    .claude/skills/angular-developer/references/route-guards.md: sha256:c33e62647ffbf1790ea2b5a9fd624e50b3745c66aa050f037a8440f835f613c7
+    .claude/skills/angular-developer/references/router-lifecycle.md: sha256:3a8ea25b3720316bac7fa5ab6e6b2b5cab17f13630e651b0dcfa3bf1063b4b99
+    .claude/skills/angular-developer/references/router-testing.md: sha256:9b0691a3ddd33dc3da1c4b2e6764fefdd6620bd99ce36950eb2bfa1059fe6250
+    .claude/skills/angular-developer/references/server-side-rendering.md: sha256:5ebae753b3a8625b194bcc94102b12ccd4ec3d517b047b3ee20018dac60a9928
+    .claude/skills/angular-developer/references/show-routes-with-outlets.md: sha256:43a2ed62ea2edafa8569bf7045f20928110f8f844d5890bfb6a2f2dde45e754b
+    .claude/skills/angular-developer/references/signal-forms.md: sha256:77f8b22c3425aefe15a92e583b56548d871d2ab9dc643f028ed15db86f4a4647
+    .claude/skills/angular-developer/references/signals-overview.md: sha256:da07c58fdea2ab7d82a28faf9f3d117ccb98ccaf3eec06f103b898f557791146
+    .claude/skills/angular-developer/references/tailwind-css.md: sha256:bdb952d0dd2d415560a796ecaf843cacff5ac20d8ef961eaaf75656fef9b9263
+    .claude/skills/angular-developer/references/template-driven-forms.md: sha256:52e83e576b0c6dc05f854e903c4cfda1222bcd55c50ddee07344d1e53d02c1df
+    .claude/skills/angular-developer/references/testing-fundamentals.md: sha256:9ef6434d81b951d88d9b500230c25f13838166cc0fc061a333b1c48128bbe6ea
+  content_hash: sha256:e5517d933f378fd712a0071850943a79e2f585df7caf79d8a9fe98d5d87da398
+- repo_url: shieldnet-360/secure-vibe
+  materialization_repo_url: ShieldNet-360/secure-vibe
+  name: electron-security
+  host: github.com
+  resolved_commit: eaba88102d91df65a9aa6397e8507c315c018f5e
+  resolved_ref: eaba88102d91df65a9aa6397e8507c315c018f5e
+  version: unknown
+  virtual_path: skills/electron-security
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/electron-security
+  - .claude/skills/electron-security/SKILL.md
+  - .claude/skills/electron-security/checklists/electron_hardening.yaml
+  - .claude/skills/electron-security/references/electron-hardening.md
+  - .claude/skills/electron-security/references/verifying-findings.md
+  - .claude/skills/electron-security/tests/corpus.json
+  deployed_file_hashes:
+    .claude/skills/electron-security/SKILL.md: sha256:f11a89b3bcedd6f341189322d0389d391372e5e57e6649526072607f680b56c8
+    .claude/skills/electron-security/checklists/electron_hardening.yaml: sha256:3901c6cc268dd364c900f5e62702c17667249139738c9740ca2f1c56e22b5ee0
+    .claude/skills/electron-security/references/electron-hardening.md: sha256:4f43b281ae1b3ba054cfe093e86fc4713128233ed6557b794c8d41510ff5a95f
+    .claude/skills/electron-security/references/verifying-findings.md: sha256:92926011fb74e9236ca3e4891352622bf650f39fb72718a1aaf66aee21dde0eb
+    .claude/skills/electron-security/tests/corpus.json: sha256:cc913a9a5cf1f501ea44d9c2f0d047199a8bacd7488712de0bc1ab6f088ae47a
+  content_hash: sha256:31247fe2921a550f2ebf9d484da3579b1a136c150f8be8d1359f6ad49a7cd5c6
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/rules/electron.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:12d0d8fa86598f68c60ed87b1c50f130f36aa43ec94f3625bf03a4416dc73cac
+- kind: project-relative
+  target: claude
+  value: .claude/rules/interface.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c767d98ae2ec436da5c47d4d98f0a98c8fb517d395427154e420e0eefe5eca2a
+- kind: project-relative
+  target: claude
+  value: .claude/rules/projet.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:967723a1168d251d6f12a138d7219285f232ec7c3e5bbc0e4837b26d674cabe7
+- kind: project-relative
+  target: claude
+  value: .claude/rules/tests.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:890f792303830cc42b1871907a94acdad4aa26a962042d4c5ec48562c6086959
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:6e8b34fb62518f40b4988f9c4bc037896f73024786d262acf2afa6fca25ca83e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/angular-animations.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:f21b798ed93e27318527ef7e74e63ef8c71cb74ff2b010d70dbb429883f0dbd0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/angular-aria.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:c4fcaf929a564953f69f3a7d4b27b7eb63def0f7ed9719c705bb9a52e2e7995f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/cli.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:21aaff7f1365fcda9d4f7e0f5f8213a2dd3b1a413975f3886cea717d825f1b7b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/component-harnesses.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:1761d33a65ecde690ca0c57081ff9d5871cafb8ff724738ccd711b5018e2d894
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/component-styling.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:c2e26771033fc4ecb211218147c0c767c0c04e8d7eab3c1ba1275d384829635b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/components.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:d183e64283e1b6a03aad38b864196ec63b0a159052c6a9c649ccb32bed6c823f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/creating-services.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:1fc1d46bd26568d07d1500d0b9ba1a2556ca4a11f4a3dc11036ae5b16dea80cc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/data-resolvers.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:c37b7cd1f3f75ec04d60706f892cf2b1bf0c8e5e60d0d05fbbdc03d437442e79
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/deferrable-views.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:7893b4f99569827a6be90588c99a80a8324530a60607f0e6627004467aa484c2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/define-routes.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:6ce38f4addb65645efba78e1549085b2e6b3a23bac30858a2ad214d188b8b096
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/defining-providers.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:e654c23a080c642cf7031b5cc5de1101b8c75030c15256f7e3b81b0336953c6d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/di-fundamentals.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:ed5e4004aed214429de091d2b041cfd818c77a0ebfa24c23f01ec9bac7118a78
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/e2e-testing.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:fd11d930ed081ca934fe83df06c9d965257ec817ebef59b918d4d814a65feca6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/effects.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:c734d318e29f4c2d5d3e4cbd5655fb78fbb243c25af6ca46b0e832a0f4295180
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/environment-configuration.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:788b62bf5e04d56343f598437f7e3fd7fdfc6efa8ec6727288dc73514b1b5a76
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/error-boundary.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:d5f4790c5c33bf127538f7ec996e21fc418017c05ff2a97cac2a983f923b3a46
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/hierarchical-injectors.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:52d06089b2a6be75ceb8096b02727d270a51277f123ceff2da8326673eb52d02
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/host-elements.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:3b854610d8da7b895c14c6752ebbf83b16e327363a25d908a6d7d6f26ab64500
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/http-client.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:b6a6c92ae71dc98b6cd0e2b840227c7743b3edf288769da3db070fa1815c1adc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/injection-context.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:4435dfcec91bd9fb68d6c318802cac1b37424d4e76452e6f0f52ed0d2b6536fb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/inputs.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:f5dcdd2a69e7e5c0aad503b4deaea5cedb682130cc699c669128b8fadcc65ba8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/lazy-loading-services.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:34f6ba9c496acadc6c117bc2825ccfae34f99dcd0bd2341c3be43b8bf74d9397
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/linked-signal.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:e14567f5ebc1c39416e5abb25bc27290b67a0bece4c13af966e8df4c723a39b4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/loading-strategies.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:4eb2e243425443426d28c6f68c823d501c7b2bf64e4587c96c4c6013d57e7c93
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/mcp.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:0a4bf0b350f963d9a015677bbb574e721ad8a56997ceecdbe8ecf4710b98721e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/migrations.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:d47115bccdcecd3f679578ce08a4915aee60867237b888242c0771f7d071d165
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/naming-conventions.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:f0751d75d12a76ff0415124948ead5ae1a67d14a84360e64526aa8bac7d6c5d3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/navigate-to-routes.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:ea3c3d53b5db47b4f8d8b05124330e72bea92fc908d42c06aa7edb9e652b425e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/outputs.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:4d6900ff9ab90168969c3d05b67d88f69bb6a46aa4b74a8a8290ba0643c6d8dd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/pipes.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:76bd0f2f3ac9096ee511427df6ea73cab75f06a3566ab4595ba4f2ec8c0c6fc9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/queries-and-projection.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:3b3de1c3f45be52def1064ba7e06ac23710660440559713678ec3441c0ff6358
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/reactive-forms.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:edfc57c191d29a1549e9aa9b4ba0d1111a9792caa65918d62967920647717121
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/rendering-strategies.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:943b809eb8036192b045a1398ac0c9065bca5800e138b3691f74168ac2e2e28c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/resource.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:c3cfec3c5da209c4d42206697eb959f23211d84fc631060020e6a7b36f0c7712
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/route-animations.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:0ce7cee03e4e1d43e84acb2b988b3731e52aa2af4aae183eccef69fd5cee0b85
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/route-guards.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:c33e62647ffbf1790ea2b5a9fd624e50b3745c66aa050f037a8440f835f613c7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/router-lifecycle.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:3a8ea25b3720316bac7fa5ab6e6b2b5cab17f13630e651b0dcfa3bf1063b4b99
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/router-testing.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:9b0691a3ddd33dc3da1c4b2e6764fefdd6620bd99ce36950eb2bfa1059fe6250
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/server-side-rendering.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:5ebae753b3a8625b194bcc94102b12ccd4ec3d517b047b3ee20018dac60a9928
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/show-routes-with-outlets.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:43a2ed62ea2edafa8569bf7045f20928110f8f844d5890bfb6a2f2dde45e754b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/signal-forms.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:77f8b22c3425aefe15a92e583b56548d871d2ab9dc643f028ed15db86f4a4647
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/signals-overview.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:da07c58fdea2ab7d82a28faf9f3d117ccb98ccaf3eec06f103b898f557791146
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/tailwind-css.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:bdb952d0dd2d415560a796ecaf843cacff5ac20d8ef961eaaf75656fef9b9263
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/template-driven-forms.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:52e83e576b0c6dc05f854e903c4cfda1222bcd55c50ddee07344d1e53d02c1df
+- kind: project-relative
+  target: claude
+  value: .claude/skills/angular-developer/references/testing-fundamentals.md
+  runtime: null
+  scope: project
+  owners:
+  - angular/skills/angular-developer
+  active_owner: angular/skills/angular-developer
+  content_hash: sha256:9ef6434d81b951d88d9b500230c25f13838166cc0fc061a333b1c48128bbe6ea
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: sha256:4514bb335d0b9c6b6e6475c55bc8d451ce0dd3e3a6c5f2902aac947e174b004e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron/examples/core.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: sha256:6bb1daa3a37b6b13551aadddeb8888cd69cbe2a4895f44ceacb51c36dffb0b48
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron/examples/electron-trpc.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: sha256:0f15a9e9492b6755f6bed85f16ec90447289b02739772647d4d9a5c3cc4ff14d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron/examples/message-ports.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: sha256:3ea941da868734629be40ee398e4ec90f86213e1ec087cd2bc55e428246a86e0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron/metadata.yaml
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: sha256:6ef81c0914211209737b210fc6674f5406b7afb564f3c1747dc0a0ef37345c0a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-ipc-electron/reference.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-ipc-electron
+  active_owner: agents-inc/skills/src/skills/desktop-ipc-electron
+  content_hash: sha256:b8d0a03dd1e0624d622baee3714e81d32bd24fd3094ea6980da13d1a9d9a5adb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: sha256:2a8d0cbabe7690a8b05bdad5ff697fd563dbab6a5c0afa940b4ac09840f43ac3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron/examples/core.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: sha256:4272f5975ab6116c04327a0d803d292cd4ce6f759df77bc250951e340092688b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron/examples/e2e-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: sha256:6b7fb08d4227e12a95e626686cf756e0ae35ede618f7e474b8503243401bd02a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron/examples/mocking.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: sha256:7e0c271b062d596785d523314880ae5fc127a6d4bc247c96c82d8c40c41c2e94
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron/metadata.yaml
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: sha256:b36e9dfb15feffa6d80e1ce2b154f5143d8628279cfb1659c7e0ad6939aa92ed
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desktop-testing-electron/reference.md
+  runtime: null
+  scope: project
+  owners:
+  - agents-inc/skills/src/skills/desktop-testing-electron
+  active_owner: agents-inc/skills/src/skills/desktop-testing-electron
+  content_hash: sha256:df9dc6b329f498e25f4e617ef42c2a46bc2e4b2509cba915c597a1a4dcde4a1b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/electron-security
+  runtime: null
+  scope: project
+  owners:
+  - shieldnet-360/secure-vibe/skills/electron-security
+  active_owner: shieldnet-360/secure-vibe/skills/electron-security
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/electron-security/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - shieldnet-360/secure-vibe/skills/electron-security
+  active_owner: shieldnet-360/secure-vibe/skills/electron-security
+  content_hash: sha256:f11a89b3bcedd6f341189322d0389d391372e5e57e6649526072607f680b56c8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/electron-security/checklists/electron_hardening.yaml
+  runtime: null
+  scope: project
+  owners:
+  - shieldnet-360/secure-vibe/skills/electron-security
+  active_owner: shieldnet-360/secure-vibe/skills/electron-security
+  content_hash: sha256:3901c6cc268dd364c900f5e62702c17667249139738c9740ca2f1c56e22b5ee0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/electron-security/references/electron-hardening.md
+  runtime: null
+  scope: project
+  owners:
+  - shieldnet-360/secure-vibe/skills/electron-security
+  active_owner: shieldnet-360/secure-vibe/skills/electron-security
+  content_hash: sha256:4f43b281ae1b3ba054cfe093e86fc4713128233ed6557b794c8d41510ff5a95f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/electron-security/references/verifying-findings.md
+  runtime: null
+  scope: project
+  owners:
+  - shieldnet-360/secure-vibe/skills/electron-security
+  active_owner: shieldnet-360/secure-vibe/skills/electron-security
+  content_hash: sha256:92926011fb74e9236ca3e4891352622bf650f39fb72718a1aaf66aee21dde0eb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/electron-security/tests/corpus.json
+  runtime: null
+  scope: project
+  owners:
+  - shieldnet-360/secure-vibe/skills/electron-security
+  active_owner: shieldnet-360/secure-vibe/skills/electron-security
+  content_hash: sha256:cc913a9a5cf1f501ea44d9c2f0d047199a8bacd7488712de0bc1ab6f088ae47a
+local_deployed_files:
+- .claude/rules/electron.md
+- .claude/rules/interface.md
+- .claude/rules/projet.md
+- .claude/rules/tests.md
+local_deployed_file_hashes:
+  .claude/rules/electron.md: sha256:12d0d8fa86598f68c60ed87b1c50f130f36aa43ec94f3625bf03a4416dc73cac
+  .claude/rules/interface.md: sha256:c767d98ae2ec436da5c47d4d98f0a98c8fb517d395427154e420e0eefe5eca2a
+  .claude/rules/projet.md: sha256:967723a1168d251d6f12a138d7219285f232ec7c3e5bbc0e4837b26d674cabe7
+  .claude/rules/tests.md: sha256:890f792303830cc42b1871907a94acdad4aa26a962042d4c5ec48562c6086959
