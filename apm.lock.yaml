@@ -190,7 +190,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:12d0d8fa86598f68c60ed87b1c50f130f36aa43ec94f3625bf03a4416dc73cac
+  content_hash: sha256:70337ba67495010d9a5fa13f1eab02b9214ab0905c63a192d46eb479ce845507
 - kind: project-relative
   target: claude
   value: .claude/rules/interface.md
@@ -827,7 +827,7 @@ local_deployed_files:
 - .claude/rules/projet.md
 - .claude/rules/tests.md
 local_deployed_file_hashes:
-  .claude/rules/electron.md: sha256:12d0d8fa86598f68c60ed87b1c50f130f36aa43ec94f3625bf03a4416dc73cac
+  .claude/rules/electron.md: sha256:70337ba67495010d9a5fa13f1eab02b9214ab0905c63a192d46eb479ce845507
   .claude/rules/interface.md: sha256:c767d98ae2ec436da5c47d4d98f0a98c8fb517d395427154e420e0eefe5eca2a
   .claude/rules/projet.md: sha256:967723a1168d251d6f12a138d7219285f232ec7c3e5bbc0e4837b26d674cabe7
   .claude/rules/tests.md: sha256:890f792303830cc42b1871907a94acdad4aa26a962042d4c5ec48562c6086959
