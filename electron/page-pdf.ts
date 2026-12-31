@@ -45,7 +45,7 @@ tr { break-inside: avoid; }
 .reserve { text-align: right; font-size: 5.5pt; font-style: italic; margin: .5mm 0 3mm; }
 .cadre { display: flex; margin-left: 57mm; height: 10mm; border: .3mm solid #000080; position: relative; }
 .cadre > div { padding: .8mm; } .cadre .date { margin-left: auto; width: 34mm; border-left: .3mm solid #000080; }
-.signature { position: absolute; left: 20mm; top: .5mm; height: 17mm; max-width: 60mm; object-fit: contain; object-position: left top; }
+.signature { position: absolute; left: 20mm; top: .5mm; height: 8.4mm; max-width: 60mm; object-fit: contain; object-position: left top; }
 .notes { margin-top: 9mm; } .notes p { margin: 0 0 1mm; }
 .banque { display: flex; gap: 90mm; margin: 5mm 5mm 9mm; }
 .asso { font: 5.5pt "Times New Roman", serif; border-bottom: .3mm solid #000080; padding-bottom: .5mm; }
