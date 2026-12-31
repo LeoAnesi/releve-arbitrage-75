@@ -4,14 +4,19 @@ export interface Pixels {
   height: number;
 }
 
-const luminance = (d: Uint8ClampedArray, i: number) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+const luminance = (d: Uint8ClampedArray, i: number) =>
+  0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
 
 /**
  * Rend le papier transparent et garde l'encre, sur place. Le papier d'une photo est souvent
  * gris : sa teinte est mesurée (valeur courante parmi les pixels clairs) plutôt que supposée blanche.
  * Renvoie le cadre qui contient l'encre, ou null si l'image est vide.
  */
-export function detourer({ data, width, height }: Pixels): { x: number; y: number; w: number; h: number } | null {
+export function detourer({
+  data,
+  width,
+  height,
+}: Pixels): { x: number; y: number; w: number; h: number } | null {
   const histogramme = new Uint32Array(256);
   let opaques = 0;
   for (let i = 0; i < data.length; i += 4) {

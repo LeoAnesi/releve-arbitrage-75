@@ -11,14 +11,14 @@ npm run package:win    # crée release/ReleveArbitrage75-1.0.0.exe, sans install
 npm run package:mac    # sur un Mac seulement : crée release/ReleveArbitrage75-1.0.0.dmg
 ```
 
-L'application n'est pas signée. Au premier lancement, Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires*, puis *Exécuter quand même*. Sur Mac, l'ouvrir une fois, puis *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*.
+L'application n'est pas signée. Au premier lancement, Windows affiche « Windows a protégé votre ordinateur » : _Informations complémentaires_, puis _Exécuter quand même_. Sur Mac, l'ouvrir une fois, puis _Réglages Système > Confidentialité et sécurité > Ouvrir quand même_.
 
 ## Publier
 
 GitHub Actions fabrique le `.exe` et le `.dmg` (`.github/workflows/release.yml`) :
 
-- **Pour essayer** : onglet *Actions* > *Fabriquer les applications* > *Run workflow*. Les fichiers sont joints à l'exécution.
-- **Pour publier** : pousser un tag identique à la version de `package.json` (`git tag v1.0.0 && git push origin v1.0.0`). Un brouillon de release est créé avec les liens de téléchargement ; il reste à le relire et à cliquer sur *Publish release*.
+- **Pour essayer** : onglet _Actions_ > _Fabriquer les applications_ > _Run workflow_. Les fichiers sont joints à l'exécution.
+- **Pour publier** : pousser un tag identique à la version de `package.json` (`git tag v1.0.0 && git push origin v1.0.0`). Un brouillon de release est créé avec les liens de téléchargement ; il reste à le relire et à cliquer sur _Publish release_.
 
 ## Règles appliquées
 
@@ -36,13 +36,13 @@ Tout reste sur l'ordinateur, dans `%APPDATA%\Relevé Arbitrage 75\donnees.json` 
 
 ## Organisation
 
-| Dossier | Contenu |
-|---|---|
-| `shared/` | Montants, périodes et types, communs aux deux côtés |
+| Dossier     | Contenu                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `shared/`   | Montants, périodes et types, communs aux deux côtés                                                                |
 | `electron/` | `ihand-pages.ts` (lecture des pages), `ihand.ts` (navigation), `excel.ts`, `page-pdf.ts`, `stockage.ts`, `main.ts` |
-| `src/` | Interface Angular Material |
-| `assets/` | Formulaire vierge et logo du Comité 75 |
-| `tests/` | Tests, et réplique d'IHand avec des données fictives |
+| `src/`      | Interface Angular Material                                                                                         |
+| `assets/`   | Formulaire vierge et logo du Comité 75                                                                             |
+| `tests/`    | Tests, et réplique d'IHand avec des données fictives                                                               |
 
 ## Tester
 

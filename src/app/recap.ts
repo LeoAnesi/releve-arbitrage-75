@@ -17,7 +17,15 @@ const versDate = (iso: string) => new Date(`${iso}T00:00:00`);
 
 @Component({
   selector: 'app-recap',
-  imports: [CurrencyPipe, DatePipe, FormsModule, MatButtonModule, MatButtonToggleModule, MatDatepickerModule, MatFormFieldModule],
+  imports: [
+    CurrencyPipe,
+    DatePipe,
+    FormsModule,
+    MatButtonModule,
+    MatButtonToggleModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+  ],
   templateUrl: './recap.html',
   styleUrl: './recap.scss',
 })
@@ -36,10 +44,16 @@ export class EcranRecap {
   /** Période des matchs affichés : elle ne suit pas les dates modifiées ensuite. */
   protected readonly periodeLue = signal<Periode | null>(null);
   protected readonly lignes = signal<LigneRecap[]>([]);
-  protected readonly montants = computed(() => calculerMontants(this.lignes(), this.session.reglages().tarifs));
-  protected readonly aDeclarer = computed(() => lignesDuReleve(this.lignes(), this.session.reglages().tarifs));
+  protected readonly montants = computed(() =>
+    calculerMontants(this.lignes(), this.session.reglages().tarifs),
+  );
+  protected readonly aDeclarer = computed(() =>
+    lignesDuReleve(this.lignes(), this.session.reglages().tarifs),
+  );
   protected readonly total = computed(() => total(this.aDeclarer()));
-  protected readonly sansLieu = computed(() => this.aDeclarer().filter((l) => !l.lieu.trim()).length);
+  protected readonly sansLieu = computed(
+    () => this.aDeclarer().filter((l) => !l.lieu.trim()).length,
+  );
   protected readonly nonJoues = computed(() => this.aDeclarer().filter((l) => !l.joue).length);
   protected readonly declares = computed(() => this.lignes().filter((l) => l.dejaDeclare).length);
 
@@ -86,17 +100,32 @@ export class EcranRecap {
   protected async voirApercu(): Promise<void> {
     const demande: DemandeReleve = { lignes: this.aDeclarer(), periode: this.periodeLue()! };
     let html = '';
-    if (!(await this.session.executer('Préparation du document…', async () => void (html = await api.apercu(demande))))) return;
-    const ref = this.dialogue.open<Apercu, string, ChoixApercu>(Apercu, { data: html, width: '900px', maxWidth: '95vw', height: '92vh' });
+    if (
+      !(await this.session.executer(
+        'Préparation du document…',
+        async () => void (html = await api.apercu(demande)),
+      ))
+    )
+      return;
+    const ref = this.dialogue.open<Apercu, string, ChoixApercu>(Apercu, {
+      data: html,
+      width: '900px',
+      maxWidth: '95vw',
+      height: '92vh',
+    });
     const choix = await firstValueFrom(ref.afterClosed());
     if (!choix) return;
     await this.session.executer('Enregistrement…', async () => {
       const id = await api.enregistrer({ ...demande, signer: choix === 'signer' });
       if (!id) return;
       const declares = new Set(demande.lignes.map((l) => l.id));
-      this.lignes.update((lignes) => lignes.map((l) => (declares.has(l.id) ? { ...l, dejaDeclare: true, statut: 'ignore' } : l)));
+      this.lignes.update((lignes) =>
+        lignes.map((l) => (declares.has(l.id) ? { ...l, dejaDeclare: true, statut: 'ignore' } : l)),
+      );
       this.session.versionReleves.update((v) => v + 1);
-      this.session.dire('Relevé enregistré en PDF et en Excel. Ses matchs sont maintenant marqués comme déclarés.');
+      this.session.dire(
+        'Relevé enregistré en PDF et en Excel. Ses matchs sont maintenant marqués comme déclarés.',
+      );
       await api.ouvrir(id);
     });
   }

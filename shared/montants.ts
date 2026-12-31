@@ -4,10 +4,21 @@ import type { LigneRecap, LigneReleve, Match, Tarifs } from './types';
 export const ECART_MAX_MINUTES = 180;
 
 const minutes = (heure: string) => Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5));
-const cle = (lieu: string) => lieu.normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase();
+const cle = (lieu: string) =>
+  lieu
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/gi, ' ')
+    .trim()
+    .toLowerCase();
 
 function senchainent(a: Match, b: Match): boolean {
-  return a.date === b.date && cle(a.lieu) !== '' && cle(a.lieu) === cle(b.lieu) && minutes(b.heure) - minutes(a.heure) <= ECART_MAX_MINUTES;
+  return (
+    a.date === b.date &&
+    cle(a.lieu) !== '' &&
+    cle(a.lieu) === cle(b.lieu) &&
+    minutes(b.heure) - minutes(a.heure) <= ECART_MAX_MINUTES
+  );
 }
 
 const chrono = (a: Match, b: Match) => `${a.date} ${a.heure}`.localeCompare(`${b.date} ${b.heure}`);
@@ -23,7 +34,12 @@ export function calculerMontants(lignes: LigneRecap[], tarifs: Tarifs): Map<stri
   let precedent: LigneRecap | null = null;
   for (const l of [...lignes].sort(chrono)) {
     const enchaine = precedent !== null && senchainent(precedent, l);
-    const calcule = l.statut === 'nonJoue' ? (enchaine ? 0 : tarifs.nonJoue) : tarifs.indemnite + (enchaine ? 0 : tarifs.deplacement);
+    const calcule =
+      l.statut === 'nonJoue'
+        ? enchaine
+          ? 0
+          : tarifs.nonJoue
+        : tarifs.indemnite + (enchaine ? 0 : tarifs.deplacement);
     montants.set(l.id, l.montantManuel ?? calcule);
     if (l.statut !== 'ignore' || l.dejaDeclare) precedent = l;
   }
@@ -36,7 +52,11 @@ export function lignesDuReleve(lignes: LigneRecap[], tarifs: Tarifs): LigneRelev
   return lignes
     .filter((l) => l.statut !== 'ignore')
     .sort(chrono)
-    .map(({ statut, dejaDeclare: _d, montantManuel: _m, ...match }) => ({ ...match, joue: statut === 'joue', montant: montants.get(match.id)! }));
+    .map(({ statut, dejaDeclare: _d, montantManuel: _m, ...match }) => ({
+      ...match,
+      joue: statut === 'joue',
+      montant: montants.get(match.id)!,
+    }));
 }
 
 export const total = (lignes: { montant: number }[]) => lignes.reduce((s, l) => s + l.montant, 0);

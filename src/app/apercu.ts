@@ -28,15 +28,31 @@ export type ChoixApercu = 'signer' | 'sansSignature';
     </mat-dialog-actions>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; height: 100%; }
-    mat-dialog-content { flex: 1; max-height: none; display: flex; }
-    iframe { flex: 1; border: 1px solid var(--mat-sys-outline-variant); background: #fff; }
-    .doux { margin-right: auto; }
+    :host {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    mat-dialog-content {
+      flex: 1;
+      max-height: none;
+      display: flex;
+    }
+    iframe {
+      flex: 1;
+      border: 1px solid var(--mat-sys-outline-variant);
+      background: #fff;
+    }
+    .doux {
+      margin-right: auto;
+    }
   `,
 })
 export class Apercu {
   // Document produit par l'application, textes échappés, affiché dans un cadre sans script.
-  protected readonly html = inject(DomSanitizer).bypassSecurityTrustHtml(inject<string>(MAT_DIALOG_DATA));
+  protected readonly html = inject(DomSanitizer).bypassSecurityTrustHtml(
+    inject<string>(MAT_DIALOG_DATA),
+  );
   /** On ne propose de signer que si l'aperçu affiché montre la signature. */
   protected readonly signatureALOuverture = inject(Session).signature() !== null;
 }

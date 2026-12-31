@@ -17,7 +17,10 @@ export interface Reglages {
   saison: number | null;
 }
 
-export const REGLAGES_PAR_DEFAUT: Reglages = { tarifs: { indemnite: 40, deplacement: 10, nonJoue: 10 }, saison: null };
+export const REGLAGES_PAR_DEFAUT: Reglages = {
+  tarifs: { indemnite: 40, deplacement: 10, nonJoue: 10 },
+  saison: null,
+};
 
 export interface Arbitre {
   /** Forme du relevé : NOM PRENOM */

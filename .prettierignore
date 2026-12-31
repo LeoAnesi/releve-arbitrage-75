@@ -1,0 +1,13 @@
+dist/
+release/
+coverage/
+reports/
+.angular/
+.stryker-tmp/
+package-lock.json
+
+# Déployés par `apm install`
+apm_modules/
+apm.lock.yaml
+.agents/
+.claude/

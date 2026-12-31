@@ -14,7 +14,18 @@ import { Session, api } from './session';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatTabsModule, EcranRecap, EcranReleves, EcranReglages],
+  imports: [
+    FormsModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatProgressBarModule,
+    MatTabsModule,
+    EcranRecap,
+    EcranReleves,
+    EcranReglages,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -43,7 +54,11 @@ export class App {
 
   protected connecter(): void {
     void this.ouvrir('Connexion à IHand…', async () => {
-      const arbitre = await api.connecter({ identifiant: this.identifiant().trim(), motDePasse: this.motDePasse(), memoriser: this.memoriser() });
+      const arbitre = await api.connecter({
+        identifiant: this.identifiant().trim(),
+        motDePasse: this.motDePasse(),
+        memoriser: this.memoriser(),
+      });
       this.motDePasse.set('');
       return arbitre;
     });

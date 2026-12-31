@@ -50,7 +50,10 @@ export function chiffrementDisponible(): boolean {
     safeStorage.setUsePlainTextEncryption(true);
     return true;
   }
-  return safeStorage.isEncryptionAvailable() && (process.platform !== 'linux' || safeStorage.getSelectedStorageBackend() !== 'basic_text');
+  return (
+    safeStorage.isEncryptionAvailable() &&
+    (process.platform !== 'linux' || safeStorage.getSelectedStorageBackend() !== 'basic_text')
+  );
 }
 
 const chiffrer = (s: string) => safeStorage.encryptString(s).toString('base64');
@@ -85,14 +88,18 @@ export const stockage = {
   definirReglages: (r: Reglages) => modifier((d) => (d.reglages = r)),
   signature: (compte: string) => dechiffrer(lire().comptes[compte]?.signature),
   definirSignature(compte: string, image: string | null): void {
-    if (image && !chiffrementDisponible()) throw new Error("Le chiffrement n'est pas disponible sur cet ordinateur : la signature n'a pas été enregistrée.");
+    if (image && !chiffrementDisponible())
+      throw new Error(
+        "Le chiffrement n'est pas disponible sur cet ordinateur : la signature n'a pas été enregistrée.",
+      );
     modifier((d) => {
       if (image) compteDe(d, compte).signature = chiffrer(image);
       else delete compteDe(d, compte).signature;
     });
   },
   releves: (compte: string) => lire().comptes[compte]?.releves ?? [],
-  ajouterReleve: (compte: string, r: ReleveEnregistre) => modifier((d) => compteDe(d, compte).releves.unshift(r)),
+  ajouterReleve: (compte: string, r: ReleveEnregistre) =>
+    modifier((d) => compteDe(d, compte).releves.unshift(r)),
   retirerReleve: (compte: string, id: string) =>
     modifier((d) => {
       const c = compteDe(d, compte);

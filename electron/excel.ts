@@ -17,12 +17,17 @@ const NON_JOUES = { titre: 31, lignes: 2 };
 const SUIVIS = { titre: 34, lignes: 4 };
 const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 
-const numeroDeSerie = (iso: string) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.UTC(1899, 11, 30)) / 86_400_000);
-const fractionDeJour = (heure: string) => (Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5))) / 1440;
+const numeroDeSerie = (iso: string) =>
+  Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.UTC(1899, 11, 30)) / 86_400_000);
+const fractionDeJour = (heure: string) =>
+  (Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5))) / 1440;
 
 /** Décale les lignes d'une référence : « C9:F9 », « B31:H31 »… */
 const decaler = (ref: string, avant: number, n: number) =>
-  ref.replace(/([A-Z]+)(\d+)/g, (_, c: string, l: string) => c + (Number(l) >= avant ? Number(l) + n : l));
+  ref.replace(
+    /([A-Z]+)(\d+)/g,
+    (_, c: string, l: string) => c + (Number(l) >= avant ? Number(l) + n : l),
+  );
 
 class Feuille {
   constructor(private readonly doc: Document) {}
@@ -33,7 +38,9 @@ class Feuille {
 
   private cellule(ref: string): Element {
     const ligne = this.lignes().find((r) => r.getAttribute('r') === ref.replace(/\D+/, ''));
-    const c = ligne && Array.from(ligne.getElementsByTagNameNS(NS, 'c')).find((x) => x.getAttribute('r') === ref);
+    const c =
+      ligne &&
+      Array.from(ligne.getElementsByTagNameNS(NS, 'c')).find((x) => x.getAttribute('r') === ref);
     if (!c) throw new Error(`Cellule ${ref} absente du formulaire.`);
     return c;
   }
@@ -89,10 +96,14 @@ class Feuille {
   /** Supprime n lignes à partir de `premiere`, avec leurs fusions, et remonte la suite. */
   supprimer(premiere: number, n: number): void {
     const supprimee = (l: number) => l >= premiere && l < premiere + n;
-    for (const r of this.lignes()) if (supprimee(Number(r.getAttribute('r')))) r.parentNode!.removeChild(r);
+    for (const r of this.lignes())
+      if (supprimee(Number(r.getAttribute('r')))) r.parentNode!.removeChild(r);
     // Toutes les fusions du tableau tiennent sur une seule ligne.
-    for (const m of this.fusions()) if (supprimee(Number(/\d+/.exec(m.getAttribute('ref')!)![0]))) m.parentNode!.removeChild(m);
-    this.doc.getElementsByTagNameNS(NS, 'mergeCells')[0].setAttribute('count', String(this.fusions().length));
+    for (const m of this.fusions())
+      if (supprimee(Number(/\d+/.exec(m.getAttribute('ref')!)![0]))) m.parentNode!.removeChild(m);
+    this.doc
+      .getElementsByTagNameNS(NS, 'mergeCells')[0]
+      .setAttribute('count', String(this.fusions().length));
     this.decalerApres(premiere + n - 1, -n);
   }
 
@@ -106,13 +117,18 @@ class Feuille {
       const l = Number(r.getAttribute('r'));
       if (l <= ligne) continue;
       r.setAttribute('r', String(l + n));
-      for (const c of Array.from(r.getElementsByTagNameNS(NS, 'c'))) c.setAttribute('r', decaler(c.getAttribute('r')!, ligne + 1, n));
+      for (const c of Array.from(r.getElementsByTagNameNS(NS, 'c')))
+        c.setAttribute('r', decaler(c.getAttribute('r')!, ligne + 1, n));
     }
-    for (const m of this.fusions()) m.setAttribute('ref', decaler(m.getAttribute('ref')!, ligne + 1, n));
+    for (const m of this.fusions())
+      m.setAttribute('ref', decaler(m.getAttribute('ref')!, ligne + 1, n));
   }
 }
 
-export async function genererExcel(vierge: Uint8Array, contenu: ContenuReleve): Promise<Uint8Array> {
+export async function genererExcel(
+  vierge: Uint8Array,
+  contenu: ContenuReleve,
+): Promise<Uint8Array> {
   const zip = await JSZip.loadAsync(vierge);
   const doc = new DOMParser().parseFromString(await zip.file(FEUILLE)!.async('string'), 'text/xml');
   const f = new Feuille(doc);

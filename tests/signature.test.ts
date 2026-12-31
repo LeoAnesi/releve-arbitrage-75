@@ -2,7 +2,8 @@ import { expect, it } from 'vitest';
 import { detourer } from '../src/app/signature-image';
 
 function image(papier: number, encre: number) {
-  const width = 40, height = 20;
+  const width = 40,
+    height = 20;
   const data = new Uint8ClampedArray(width * height * 4);
   for (let i = 0; i < width * height; i++) {
     const [x, y] = [i % width, Math.floor(i / width)];

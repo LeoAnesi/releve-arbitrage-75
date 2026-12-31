@@ -16,7 +16,12 @@ async function lancer() {
   const app = await _electron.launch({
     executablePath: electron,
     args: [...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), '.'],
-    env: { ...process.env, IHAND_URL: ihand.url, DOSSIER_DONNEES: join(dossier, 'donnees'), CHIFFREMENT_FACTICE: '1' },
+    env: {
+      ...process.env,
+      IHAND_URL: ihand.url,
+      DOSSIER_DONNEES: join(dossier, 'donnees'),
+      CHIFFREMENT_FACTICE: '1',
+    },
   });
   await app.evaluate(({ dialog, shell }, chemin) => {
     dialog.showSaveDialog = async () => ({ canceled: false, filePath: chemin });
@@ -36,7 +41,8 @@ async function attendre(lire, attendu) {
   }
   assert.deepEqual(await lire(), attendu);
 }
-const capturer = async (page, nom) => captures && (await page.screenshot({ path: join(captures, `${nom}.png`) }));
+const capturer = async (page, nom) =>
+  captures && (await page.screenshot({ path: join(captures, `${nom}.png`) }));
 
 let { app, page } = await lancer();
 try {
@@ -54,11 +60,20 @@ try {
   await page.getByText('MODELE ALIX').waitFor();
   const lignes = page.locator('app-recap tbody tr');
   await lignes.first().waitFor();
-  const rencontres = () => page.getByLabel('Rencontre', { exact: true }).evaluateAll((l) => l.map((i) => i.value));
-  const montants = () => page.getByLabel('Montant', { exact: true }).evaluateAll((l) => l.map((i) => i.value));
-  assert.deepEqual(await rencontres(), ['SANS LIEU HB - INCONNU HB', 'PREMIER HB - SUIVANT HB', 'DEUXIEME HB - ENCHAINE & CO']);
+  const rencontres = () =>
+    page.getByLabel('Rencontre', { exact: true }).evaluateAll((l) => l.map((i) => i.value));
+  const montants = () =>
+    page.getByLabel('Montant', { exact: true }).evaluateAll((l) => l.map((i) => i.value));
+  assert.deepEqual(await rencontres(), [
+    'SANS LIEU HB - INCONNU HB',
+    'PREMIER HB - SUIVANT HB',
+    'DEUXIEME HB - ENCHAINE & CO',
+  ]);
   assert.deepEqual(await montants(), ['50', '50', '40']);
-  assert.ok(!ihand.vues.some((v) => v.includes('frais_new')), 'la calculette ne doit jamais être ouverte');
+  assert.ok(
+    !ihand.vues.some((v) => v.includes('frais_new')),
+    'la calculette ne doit jamais être ouverte',
+  );
   await page.getByText('dont 1 sans lieu').waitFor();
   await capturer(page, '2-recap');
 
@@ -127,7 +142,11 @@ try {
   await page.getByRole('button', { name: "Confirmer l'annulation" }).click();
   await page.getByText('Aucun relevé enregistré').waitFor();
   await page.getByRole('tab', { name: 'Nouveau relevé' }).click();
-  await page.getByRole('radio', { name: 'Le mois dernier' }).or(page.getByRole('button', { name: 'Le mois dernier' })).first().click();
+  await page
+    .getByRole('radio', { name: 'Le mois dernier' })
+    .or(page.getByRole('button', { name: 'Le mois dernier' }))
+    .first()
+    .click();
   await page.getByText(/arbitrés? du 0?1/).waitFor();
   await capturer(page, '6-mois-dernier');
 

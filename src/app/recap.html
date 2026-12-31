@@ -1,5 +1,11 @@
 <div class="periode">
-  <mat-button-toggle-group aria-label="Période" hideSingleSelectionIndicator [disabled]="session.occupe()" [value]="raccourci()" (change)="choisir($event.value)">
+  <mat-button-toggle-group
+    aria-label="Période"
+    hideSingleSelectionIndicator
+    [disabled]="session.occupe()"
+    [value]="raccourci()"
+    (change)="choisir($event.value)"
+  >
     <mat-button-toggle value="mois">Ce mois-ci</mat-button-toggle>
     <mat-button-toggle value="moisDernier">Le mois dernier</mat-button-toggle>
     <mat-button-toggle value="saison">Toute la saison</mat-button-toggle>
@@ -8,24 +14,50 @@
   <mat-form-field subscriptSizing="dynamic">
     <mat-label>Du … au …</mat-label>
     <mat-date-range-input [rangePicker]="calendrier">
-      <input matStartDate aria-label="Début" [ngModel]="debut()" (ngModelChange)="debut.set($event)" (dateInput)="raccourci.set('libre')" />
-      <input matEndDate aria-label="Fin" [ngModel]="fin()" (ngModelChange)="fin.set($event)" (dateInput)="raccourci.set('libre')" />
+      <input
+        matStartDate
+        aria-label="Début"
+        [ngModel]="debut()"
+        (ngModelChange)="debut.set($event)"
+        (dateInput)="raccourci.set('libre')"
+      />
+      <input
+        matEndDate
+        aria-label="Fin"
+        [ngModel]="fin()"
+        (ngModelChange)="fin.set($event)"
+        (dateInput)="raccourci.set('libre')"
+      />
     </mat-date-range-input>
     <mat-datepicker-toggle matIconSuffix [for]="calendrier" />
     <mat-date-range-picker #calendrier />
   </mat-form-field>
-  <button matButton="outlined" (click)="recuperer()" [disabled]="session.occupe() || !periodeValide()">Récupérer les matchs</button>
+  <button
+    matButton="outlined"
+    (click)="recuperer()"
+    [disabled]="session.occupe() || !periodeValide()"
+  >
+    Récupérer les matchs
+  </button>
 </div>
 
 @if (periodeLue(); as periode) {
   <p>
     @if (lignes().length) {
-      Matchs arbitrés du {{ periode.debut | date: 'dd/MM/yyyy' }} au {{ periode.fin | date: 'dd/MM/yyyy' }}. IHand ne signale pas les matchs non joués : indique-les dans la colonne « Statut ».
+      Matchs arbitrés du {{ periode.debut | date: 'dd/MM/yyyy' }} au
+      {{ periode.fin | date: 'dd/MM/yyyy' }}. IHand ne signale pas les matchs non joués :
+      indique-les dans la colonne « Statut ».
       @if (declares()) {
-        <br />{{ declares() }} {{ declares() > 1 ? 'matchs ont déjà été déclarés et ne le seront pas à nouveau' : 'match a déjà été déclaré et ne le sera pas à nouveau' }}.
+        <br />{{ declares() }}
+        {{
+          declares() > 1
+            ? 'matchs ont déjà été déclarés et ne le seront pas à nouveau'
+            : 'match a déjà été déclaré et ne le sera pas à nouveau'
+        }}.
       }
     } @else {
-      Aucun match arbitré du {{ periode.debut | date: 'dd/MM/yyyy' }} au {{ periode.fin | date: 'dd/MM/yyyy' }}.
+      Aucun match arbitré du {{ periode.debut | date: 'dd/MM/yyyy' }} au
+      {{ periode.fin | date: 'dd/MM/yyyy' }}.
     }
   </p>
 }
@@ -47,7 +79,11 @@
         @for (l of lignes(); track l.id) {
           <tr [class.ecarte]="l.statut === 'ignore'">
             <td class="statut">
-              <select [value]="l.statut" (change)="modifierStatut(l.id, $any($event.target).value)" [aria-label]="'Statut de ' + l.rencontre">
+              <select
+                [value]="l.statut"
+                (change)="modifierStatut(l.id, $any($event.target).value)"
+                [aria-label]="'Statut de ' + l.rencontre"
+              >
                 <option value="joue">Joué</option>
                 <option value="nonJoue">Non joué</option>
                 <option value="ignore">Ne pas déclarer</option>
@@ -59,10 +95,40 @@
                 <br /><strong>Déjà déclaré</strong>
               }
             </td>
-            <td><input [value]="l.rencontre" (change)="modifier(l.id, { rencontre: $any($event.target).value })" aria-label="Rencontre" /></td>
-            <td><input [value]="l.competition" (change)="modifier(l.id, { competition: $any($event.target).value })" aria-label="Compétition" /></td>
-            <td><input [class.manquant]="!l.lieu" [value]="l.lieu" placeholder="Lieu à compléter" (change)="modifier(l.id, { lieu: $any($event.target).value })" aria-label="Lieu" /></td>
-            <td class="montant"><input #montant type="number" min="0" step="1" [value]="montants().get(l.id)" (change)="modifierMontant(l.id, montant)" aria-label="Montant" /></td>
+            <td>
+              <input
+                [value]="l.rencontre"
+                (change)="modifier(l.id, { rencontre: $any($event.target).value })"
+                aria-label="Rencontre"
+              />
+            </td>
+            <td>
+              <input
+                [value]="l.competition"
+                (change)="modifier(l.id, { competition: $any($event.target).value })"
+                aria-label="Compétition"
+              />
+            </td>
+            <td>
+              <input
+                [class.manquant]="!l.lieu"
+                [value]="l.lieu"
+                placeholder="Lieu à compléter"
+                (change)="modifier(l.id, { lieu: $any($event.target).value })"
+                aria-label="Lieu"
+              />
+            </td>
+            <td class="montant">
+              <input
+                #montant
+                type="number"
+                min="0"
+                step="1"
+                [value]="montants().get(l.id)"
+                (change)="modifierMontant(l.id, montant)"
+                aria-label="Montant"
+              />
+            </td>
           </tr>
         }
       </tbody>
@@ -70,9 +136,24 @@
   </div>
   <footer>
     <span>
-      {{ aDeclarer().length }} {{ aDeclarer().length > 1 ? 'matchs à déclarer' : 'match à déclarer' }}@if (nonJoues()) {, dont {{ nonJoues() }} non {{ nonJoues() > 1 ? 'joués' : 'joué' }}}@if (sansLieu()) {<span class="erreur">, dont {{ sansLieu() }} sans lieu : vérifie aussi leur déplacement</span>}
+      {{ aDeclarer().length }}
+      {{ aDeclarer().length > 1 ? 'matchs à déclarer' : 'match à déclarer' }}
+      @if (nonJoues()) {
+        , dont {{ nonJoues() }} non {{ nonJoues() > 1 ? 'joués' : 'joué' }}
+      }
+      @if (sansLieu()) {
+        <span class="erreur"
+          >, dont {{ sansLieu() }} sans lieu : vérifie aussi leur déplacement</span
+        >
+      }
     </span>
     <strong>Total : {{ total() | currency: 'EUR' }}</strong>
-    <button matButton="filled" (click)="voirApercu()" [disabled]="session.occupe() || !aDeclarer().length">Voir l'aperçu</button>
+    <button
+      matButton="filled"
+      (click)="voirApercu()"
+      [disabled]="session.occupe() || !aDeclarer().length"
+    >
+      Voir l'aperçu
+    </button>
   </footer>
 }

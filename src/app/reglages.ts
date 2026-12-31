@@ -10,7 +10,14 @@ import { Session, api } from './session';
 
 @Component({
   selector: 'app-reglages',
-  imports: [ChoixSignature, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [
+    ChoixSignature,
+    FormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+  ],
   template: `
     <section>
       <h2>Saison et tarifs</h2>
@@ -48,7 +55,10 @@ import { Session, api } from './session';
       @if (session.signature(); as image) {
         <img [src]="image" alt="Ta signature" />
       }
-      <p class="doux">Une photo ou un scan sur papier blanc suffit : le fond est retiré. L'image reste sur cet ordinateur, chiffrée par le système.</p>
+      <p class="doux">
+        Une photo ou un scan sur papier blanc suffit : le fond est retiré. L'image reste sur cet
+        ordinateur, chiffrée par le système.
+      </p>
       <div class="actions">
         <app-choix-signature />
         @if (session.signature()) {
@@ -58,11 +68,32 @@ import { Session, api } from './session';
     </section>
   `,
   styles: `
-    :host { display: block; padding: 20px 24px; max-width: 900px; }
-    section { margin-bottom: 32px; }
-    h2 { font: var(--mat-sys-title-medium); margin: 0 0 12px; }
-    form, .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
-    img { max-height: 100px; max-width: 320px; padding: 12px; background: #fff; border: 1px solid var(--mat-sys-outline-variant); }
+    :host {
+      display: block;
+      padding: 20px 24px;
+      max-width: 900px;
+    }
+    section {
+      margin-bottom: 32px;
+    }
+    h2 {
+      font: var(--mat-sys-title-medium);
+      margin: 0 0 12px;
+    }
+    form,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: baseline;
+    }
+    img {
+      max-height: 100px;
+      max-width: 320px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--mat-sys-outline-variant);
+    }
   `,
 })
 export class EcranReglages {
@@ -70,14 +101,22 @@ export class EcranReglages {
   protected readonly courante = saisonDe(new Date());
   protected readonly saison = signal<number | 'auto'>(this.session.reglages().saison ?? 'auto');
   protected readonly indemnite = signal<number | null>(this.session.reglages().tarifs.indemnite);
-  protected readonly deplacement = signal<number | null>(this.session.reglages().tarifs.deplacement);
+  protected readonly deplacement = signal<number | null>(
+    this.session.reglages().tarifs.deplacement,
+  );
   protected readonly nonJoue = signal<number | null>(this.session.reglages().tarifs.nonJoue);
-  protected readonly valide = computed(() => [this.indemnite(), this.deplacement(), this.nonJoue()].every((n) => n !== null && n >= 0));
+  protected readonly valide = computed(() =>
+    [this.indemnite(), this.deplacement(), this.nonJoue()].every((n) => n !== null && n >= 0),
+  );
 
   protected enregistrer(): void {
     void this.session.executer('', async () => {
       const saison = this.saison();
-      const tarifs = { indemnite: this.indemnite()!, deplacement: this.deplacement()!, nonJoue: this.nonJoue()! };
+      const tarifs = {
+        indemnite: this.indemnite()!,
+        deplacement: this.deplacement()!,
+        nonJoue: this.nonJoue()!,
+      };
       const reglages = { saison: saison === 'auto' ? null : saison, tarifs };
       await api.enregistrerReglages(reglages);
       this.session.reglages.set(reglages);

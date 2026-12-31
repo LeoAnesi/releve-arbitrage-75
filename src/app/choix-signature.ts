@@ -29,7 +29,12 @@ async function versPng(fichier: File): Promise<string> {
   imports: [MatButtonModule],
   template: `
     <input #fichier type="file" accept="image/png,image/jpeg" hidden (change)="choisir(fichier)" />
-    <button type="button" matButton="outlined" (click)="fichier.click()" [disabled]="session.occupe()">
+    <button
+      type="button"
+      matButton="outlined"
+      (click)="fichier.click()"
+      [disabled]="session.occupe()"
+    >
       {{ session.signature() ? 'Changer de signature' : 'Ajouter ma signature' }}
     </button>
   `,

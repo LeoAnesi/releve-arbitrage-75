@@ -1,10 +1,24 @@
 import type { Periode } from './types';
 
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+];
 
 const deux = (n: number) => String(n).padStart(2, '0');
 
-export const versIso = (d: Date) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+export const versIso = (d: Date) =>
+  `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 export const versHeure = (d: Date) => `${deux(d.getHours())}:${deux(d.getMinutes())}`;
 export const dateFr = (iso: string) => iso.split('-').reverse().join('/');
 
@@ -36,5 +50,7 @@ export function libellePeriode({ debut, fin }: Periode): string {
   const [af, mf] = fin.split('-').map(Number) as [number, number];
   const premier = MOIS[md - 1].charAt(0).toUpperCase() + MOIS[md - 1].slice(1);
   if (ad === af && md === mf) return `${premier} ${ad}`;
-  return ad === af ? `${premier} à ${MOIS[mf - 1]} ${ad}` : `${premier} ${ad} à ${MOIS[mf - 1]} ${af}`;
+  return ad === af
+    ? `${premier} à ${MOIS[mf - 1]} ${ad}`
+    : `${premier} ${ad} à ${MOIS[mf - 1]} ${af}`;
 }

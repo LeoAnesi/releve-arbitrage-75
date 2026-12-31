@@ -14,7 +14,8 @@ import { Session, api } from './session';
         <div>
           <strong>{{ libelle(r.periode) }}</strong><br />
           <span class="doux">
-            Enregistré le {{ r.creeLe | date: 'dd/MM/yyyy à HH:mm' }}, {{ r.matchs.length }} {{ r.matchs.length > 1 ? 'matchs' : 'match' }}
+            Enregistré le {{ r.creeLe | date: 'dd/MM/yyyy à HH:mm' }}, {{ r.matchs.length }}
+            {{ r.matchs.length > 1 ? 'matchs' : 'match' }}
           </span>
         </div>
         <span>{{ r.total | currency: 'EUR' }}</span>
@@ -30,13 +31,28 @@ import { Session, api } from './session';
       <p>Aucun relevé enregistré pour l'instant.</p>
     }
     @if (releves().length) {
-      <p class="doux">Annuler un relevé permet de déclarer à nouveau ses matchs. Les fichiers restent sur l'ordinateur.</p>
+      <p class="doux">
+        Annuler un relevé permet de déclarer à nouveau ses matchs. Les fichiers restent sur
+        l'ordinateur.
+      </p>
     }
   `,
   styles: `
-    :host { display: block; padding: 20px 24px; max-width: 900px; }
-    article { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--mat-sys-outline-variant); }
-    article > div { flex: 1; }
+    :host {
+      display: block;
+      padding: 20px 24px;
+      max-width: 900px;
+    }
+    article {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--mat-sys-outline-variant);
+    }
+    article > div {
+      flex: 1;
+    }
   `,
 })
 export class EcranReleves {

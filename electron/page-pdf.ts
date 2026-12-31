@@ -12,7 +12,9 @@ function section(classe: string, titre: string, lignes: LigneReleve[]): string {
   if (!lignes.length) return '';
   return `<tr class="${classe}"><th colspan="7">${e(titre)}</th></tr>${lignes
     .map(
-      (m) => `<tr><td>${e(m.rencontre)}</td><td>${e(m.competition)}</td><td class="d">${dateFr(m.date)}</td><td class="d">${e(m.heure)}</td>
+      (
+        m,
+      ) => `<tr><td>${e(m.rencontre)}</td><td>${e(m.competition)}</td><td class="d">${dateFr(m.date)}</td><td class="d">${e(m.heure)}</td>
 <td class="c">${e(m.lieu)}</td><td class="d">${euros(m.montant)}</td><td></td></tr>`,
     )
     .join('')}`;
@@ -57,8 +59,16 @@ tr { break-inside: avoid; }
 <div class="arbitre"><span>Arbitre :</span><span>${e(c.arbitre)}</span></div>
 <table><colgroup><col style="width:29%"><col style="width:28%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:13%"><col style="width:7.5%"><col style="width:6.5%"></colgroup>
 <tr><th>RENCONTRE ARBITRÉE</th><th>COMPÉTITION</th><th>DATE</th><th>HEURE</th><th>LIEU</th><th style="font-size:6.5pt">MONTANT</th><th style="font-size:5.5pt">ACCORD CDA</th></tr>
-${section('senior', titreJoues(c.tarifs), c.lignes.filter((l) => l.joue))}
-${section('nonjoues', titreNonJoues(c.tarifs), c.lignes.filter((l) => !l.joue))}
+${section(
+  'senior',
+  titreJoues(c.tarifs),
+  c.lignes.filter((l) => l.joue),
+)}
+${section(
+  'nonjoues',
+  titreNonJoues(c.tarifs),
+  c.lignes.filter((l) => !l.joue),
+)}
 </table>
 <div class="fin">
 <div class="total"><div style="width:19.5%;text-align:center">TOTAL Á PAYER</div><div style="width:14%;text-align:right;border-left:0">${euros(total(c.lignes))}</div></div>

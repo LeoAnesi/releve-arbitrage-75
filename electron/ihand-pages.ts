@@ -42,14 +42,19 @@ export const SCRIPT_FICHES = `(() => {
   return fiches;
 })()`;
 
-const SITE_CHANGE = "La page « Mon compte » d'IHand n'a pas le format attendu : le site a peut-être changé.";
+const SITE_CHANGE =
+  "La page « Mon compte » d'IHand n'a pas le format attendu : le site a peut-être changé.";
 
 /**
  * Matchs arbitrés de la période. Écarte les autres fonctions (OTM…), la section des désignations
  * futures et, par sécurité, tout match dont le coup d'envoi n'a pas encore eu lieu.
  * `maintenant` : « AAAA-MM-JJ HH:MM ».
  */
-export function matchsArbitres(fiches: FicheBrute[], periode: Periode, maintenant: string): Omit<Match, 'lieu'>[] {
+export function matchsArbitres(
+  fiches: FicheBrute[],
+  periode: Periode,
+  maintenant: string,
+): Omit<Match, 'lieu'>[] {
   if (fiches.some((f) => !f.section)) throw new Error(SITE_CHANGE);
   return fiches
     .filter((f) => f.section === 'passées' && /^fonction arbitre$/i.test(f.fonction))
@@ -63,7 +68,10 @@ export function matchsArbitres(fiches: FicheBrute[], periode: Periode, maintenan
       const id = f.id && /^\d+$/.test(f.id) ? f.id : `${date} ${heure} ${rencontre}`;
       return { id, rencontre, competition: f.competition, date, heure };
     })
-    .filter((m) => m.date >= periode.debut && m.date <= periode.fin && `${m.date} ${m.heure}` <= maintenant)
+    .filter(
+      (m) =>
+        m.date >= periode.debut && m.date <= periode.fin && `${m.date} ${m.heure}` <= maintenant,
+    )
     .sort((a, b) => `${a.date} ${a.heure}`.localeCompare(`${b.date} ${b.heure}`));
 }
 
@@ -80,7 +88,9 @@ export function lireArbitre(texte: string): Arbitre | null {
   const mots = m[1].split(/\s+/);
   // Le nom de famille est la partie en capitales ; le prénom, le reste.
   const estNom = (x: string) => x.length > 1 && x === x.toLocaleUpperCase('fr');
-  const nom = [...mots.filter(estNom), ...mots.filter((x) => !estNom(x))].join(' ').toLocaleUpperCase('fr');
+  const nom = [...mots.filter(estNom), ...mots.filter((x) => !estNom(x))]
+    .join(' ')
+    .toLocaleUpperCase('fr');
   return { nom, compte: m[2], club: m[3].trim() };
 }
 
@@ -97,7 +107,10 @@ export function nommerLieu(salle: string): string {
     .trim()
     .replace(/\s+/g, ' ')
     .toLocaleLowerCase('fr')
-    .replace(/(^|[\s\-'])(\p{L})/gu, (_, avant: string, l: string) => avant + l.toLocaleUpperCase('fr'))
+    .replace(
+      /(^|[\s\-'])(\p{L})/gu,
+      (_, avant: string, l: string) => avant + l.toLocaleUpperCase('fr'),
+    )
     .replace(/ (De|Du|Des|La|Le|Les|Et)(?= )/g, (m) => m.toLowerCase());
   return !joli || DEJA_QUALIFIE.test(joli) ? joli : `Gymnase ${joli}`;
 }

@@ -1,7 +1,15 @@
 import { BrowserWindow, session, type Session } from 'electron';
 import { versHeure, versIso } from '../shared/periode';
 import type { Arbitre, Match, Periode } from '../shared/types';
-import { SCRIPT_FICHES, lireArbitre, lireSalle, matchsArbitres, nombrePassees, nommerLieu, type FicheBrute } from './ihand-pages';
+import {
+  SCRIPT_FICHES,
+  lireArbitre,
+  lireSalle,
+  matchsArbitres,
+  nombrePassees,
+  nommerLieu,
+  type FicheBrute,
+} from './ihand-pages';
 
 const DELAI_PAGE = 30_000;
 const DELAI_CONNEXION = 15_000;
@@ -26,7 +34,12 @@ export class IHand {
 
   private page(): BrowserWindow {
     if (this.fenetre && !this.fenetre.isDestroyed()) return this.fenetre;
-    const f = new BrowserWindow({ show: false, width: 1300, height: 900, webPreferences: { session: this.session, sandbox: true } });
+    const f = new BrowserWindow({
+      show: false,
+      width: 1300,
+      height: 900,
+      webPreferences: { session: this.session, sandbox: true },
+    });
     f.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     f.webContents.on('will-navigate', (e) => {
       if (new URL(e.url).origin !== new URL(this.base).origin) e.preventDefault();
@@ -43,7 +56,9 @@ export class IHand {
     try {
       await Promise.race([f.loadURL(`${this.base}/index.php${parametres}`), delai]);
     } catch (e) {
-      throw new Error("IHand ne répond pas. Vérifie ta connexion internet, puis réessaie.", { cause: e });
+      throw new Error('IHand ne répond pas. Vérifie ta connexion internet, puis réessaie.', {
+        cause: e,
+      });
     } finally {
       clearTimeout(minuteur);
     }
@@ -51,7 +66,9 @@ export class IHand {
   }
 
   private texte(): Promise<string> {
-    return this.page().webContents.executeJavaScript('document.body ? document.body.innerText : ""');
+    return this.page().webContents.executeJavaScript(
+      'document.body ? document.body.innerText : ""',
+    );
   }
 
   async arbitreConnecte(): Promise<Arbitre | null> {
@@ -76,7 +93,10 @@ export class IHand {
       setTimeout(() => b.click(), 0);
       return true;
     })()`);
-    if (!envoye) throw new Error("Le formulaire de connexion d'IHand est introuvable : le site a peut-être changé.");
+    if (!envoye)
+      throw new Error(
+        "Le formulaire de connexion d'IHand est introuvable : le site a peut-être changé.",
+      );
 
     const fin = Date.now() + DELAI_CONNEXION;
     while (Date.now() < fin) {
@@ -86,7 +106,8 @@ export class IHand {
       if (arbitre) return arbitre;
     }
     const arbitre = await this.arbitreConnecte();
-    if (!arbitre) throw new Error('Connexion refusée par IHand. Vérifie ton identifiant et ton mot de passe.');
+    if (!arbitre)
+      throw new Error('Connexion refusée par IHand. Vérifie ton identifiant et ton mot de passe.');
     return arbitre;
   }
 
@@ -100,11 +121,14 @@ export class IHand {
     const fiches: FicheBrute[] = await this.page().webContents.executeJavaScript(SCRIPT_FICHES);
     // Mieux vaut s'arrêter que produire un relevé incomplet.
     if (nombrePassees(texte) !== fiches.filter((f) => f.section === 'passées').length) {
-      throw new Error("Tous les matchs annoncés par IHand n'ont pas pu être lus : le site a peut-être changé.");
+      throw new Error(
+        "Tous les matchs annoncés par IHand n'ont pas pu être lus : le site a peut-être changé.",
+      );
     }
     const d = new Date();
     const matchs: Match[] = [];
-    for (const m of matchsArbitres(fiches, periode, `${versIso(d)} ${versHeure(d)}`)) matchs.push({ ...m, lieu: await this.lieu(m.id) });
+    for (const m of matchsArbitres(fiches, periode, `${versIso(d)} ${versHeure(d)}`))
+      matchs.push({ ...m, lieu: await this.lieu(m.id) });
     return matchs;
   }
 
