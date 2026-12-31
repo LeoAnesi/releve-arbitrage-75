@@ -1,0 +1,12 @@
+/* Tests de l'interface : code Angular, exécuté par Vitest. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "@testing-library/jest-dom"]
+  },
+  "files": [],
+  "include": ["src/app/**/*.ts", "tests/**/*.ts", "electron/assets.d.ts"]
+}

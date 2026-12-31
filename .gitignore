@@ -6,3 +6,9 @@ release/
 .env.*
 *:Zone.Identifier
 handoff-*.md
+coverage/
+reports/
+.stryker-tmp/
+apm_modules/
+.claude/skills/
+.claude/rules/

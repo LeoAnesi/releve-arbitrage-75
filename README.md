@@ -36,21 +36,37 @@ Tout reste sur l'ordinateur, dans `%APPDATA%\Relevé Arbitrage 75\donnees.json` 
 
 ## Organisation
 
-| Dossier     | Contenu                                                                                                            |
-| ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `shared/`   | Montants, périodes et types, communs aux deux côtés                                                                |
-| `electron/` | `ihand-pages.ts` (lecture des pages), `ihand.ts` (navigation), `excel.ts`, `page-pdf.ts`, `stockage.ts`, `main.ts` |
-| `src/`      | Interface Angular Material                                                                                         |
-| `assets/`   | Formulaire vierge et logo du Comité 75                                                                             |
-| `tests/`    | Tests, et réplique d'IHand avec des données fictives                                                               |
+| Dossier     | Contenu                                                                                                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared/`   | Montants, périodes et types, communs aux deux côtés                                                                                                                                 |
+| `electron/` | `ihand-pages.ts` (lecture des pages), `ihand.ts` (navigation), `excel.ts`, `page-pdf.ts`, `stockage.ts`, `demandes.ts` (contrôle des demandes), `interface.ts` (fenêtre), `main.ts` |
+| `src/`      | Interface Angular Material                                                                                                                                                          |
+| `assets/`   | Formulaire vierge et logo du Comité 75                                                                                                                                              |
+| `tests/`    | Tests, et réplique d'IHand avec des données fictives                                                                                                                                |
 
 ## Tester
 
 ```bash
-npm test               # règles, lecture des pages, documents
-npm run test:e2e       # parcours complet sur la réplique (sous Linux sans écran : xvfb-run -a npm run test:e2e)
-npm run replique       # puis : IHAND_URL=http://127.0.0.1:4599 npm start (demo / demo)
+npm test                 # règles, documents, stockage et écrans
+npm run test:coverage    # la même chose, avec 100 % des lignes et des branches exigés
+npm run test:mutation    # abîme le code pour vérifier que les tests le voient (rapport dans reports/mutation/)
+npm run test:e2e         # parcours complet sur la réplique (sous Linux sans écran : xvfb-run -a npm run test:e2e)
+npm run replique         # puis : IHAND_URL=http://127.0.0.1:4599 npm start (demo / demo)
 ```
+
+## Qualité
+
+```bash
+npm run lint             # ESLint et Prettier ; lint:fix corrige ce qui peut l'être
+npm run types            # TypeScript strict
+npm run audit:deps       # failles connues ; exceptions datées dans audit-ci.jsonc
+```
+
+À chaque commit, Husky corrige les fichiers modifiés et vérifie le titre : `type(portée): sujet`, par exemple `feat(recap): filtrer par gymnase`. GitHub Actions relance toutes les vérifications, sauf les mutations.
+
+### Agents de code
+
+Les skills et les consignes sont gérées par [APM](https://microsoft.github.io/apm). `apm.yml` liste les skills externes, épinglées à un commit ; `.apm/instructions/` contient les consignes du projet. `apm install` les copie dans `.claude/`, qui n'est pas suivi par Git : à lancer après un clone, et après chaque modification.
 
 ## Si quelque chose change
 

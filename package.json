@@ -7,16 +7,29 @@
   "license": "MIT",
   "private": true,
   "main": "dist/main.cjs",
+  "engines": {
+    "node": ">=24.15",
+    "npm": ">=11"
+  },
   "scripts": {
     "ng": "ng",
     "build": "npm run types && ng build && node scripts/build-electron.mjs",
-    "types": "tsc -p tsconfig.electron.json",
+    "types": "tsc -p tsconfig.electron.json && tsc -p tsconfig.spec.json",
+    "lint": "eslint --max-warnings=0 .",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "start": "npm run build && electron .",
     "replique": "node tests/replique.mjs",
-    "test": "vitest run --dir tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
     "test:e2e": "npm run build && node tests/e2e.mjs",
     "package:win": "npm run build && electron-builder --win portable --x64 --publish never",
-    "package:mac": "npm run build && electron-builder --mac dmg --universal --publish never"
+    "package:mac": "npm run build && electron-builder --mac dmg --universal --publish never",
+    "audit:deps": "audit-ci --config ./audit-ci.jsonc",
+    "prepare": "husky"
   },
   "build": {
     "appId": "fr.anesi.releve-arbitrage-75",
@@ -50,6 +63,7 @@
     }
   },
   "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^3.2.1",
     "@angular/build": "^22.3.2",
     "@angular/cdk": "^22.3.6",
     "@angular/cli": "^22.3.2",
@@ -60,17 +74,49 @@
     "@angular/forms": "^22.3.0",
     "@angular/material": "^22.3.6",
     "@angular/platform-browser": "^22.3.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "@stryker-mutator/core": "^10.3.0",
+    "@stryker-mutator/vitest-runner": "^10.3.0",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@testing-library/angular": "^19.7.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "@xmldom/xmldom": "^0.9.12",
+    "angular-eslint": "^22.9.0",
+    "audit-ci": "^8.1.1",
     "electron": "^45.8.3",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-import-x": "^4.20.5",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
     "jszip": "^3.10.2",
+    "lint-staged": "^17.7.1",
     "playwright-core": "^1.66.1",
-    "prettier": "^3.8.1",
+    "prettier": "^3.10.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "typescript": "~6.0.2",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "qs": "^6.16.0",
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    }
   }
 }

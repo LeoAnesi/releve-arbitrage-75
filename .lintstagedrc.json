@@ -1,0 +1,5 @@
+{
+  "*.{ts,mts,mjs}": "eslint --fix --max-warnings=0 --no-warn-ignored",
+  "src/app/**/*.html": "eslint --fix --max-warnings=0",
+  "*.{scss,json,jsonc,yml,md}": "prettier --write --ignore-unknown"
+}

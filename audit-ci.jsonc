@@ -1,0 +1,253 @@
+{
+  "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
+  "moderate": true,
+  // Outils de fabrication seulement : rien de tout cela n'est livré dans l'application.
+  // Chaque exception expire, pour obliger à vérifier si un correctif est sorti.
+  "allowlist": [
+    {
+      "GHSA-c859-jr93-m5j4": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans minimatch 11 : electron-builder et Stryker sont encore sur les versions 9 et 10."
+      }
+    },
+    {
+      "GHSA-g3hv-75wg-m249": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans minimatch 11 : electron-builder et Stryker sont encore sur les versions 9 et 10."
+      }
+    },
+    {
+      "GHSA-25mm-r35j-6hgm": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-2h56-6pjq-xv8m": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-343g-5v7x-x325": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-3wwj-8j6r-q339": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-4pf9-5fpx-xmr6": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-5mp5-f8vr-fwgg": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-5qxq-cgm8-6j7r": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-5vw7-xqq4-x9hg": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-6wwr-g865-f46r": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-72fp-85cc-g945": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-7c32-79xj-j3jp": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-8282-h5g3-523j": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-844h-fxvq-x544": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-9239-v992-p74f": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-98v3-7xjr-fg83": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-9hmx-4f52-v64x": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-9pfw-68pj-348w": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-ffhw-4r4q-5cwv": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-fv35-hr65-fh5c": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-gvrf-jx37-rjv5": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-hjrx-998g-jwmr": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-hqgx-p3r3-2cfg": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-jmj2-9c5q-vw73": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-mhqm-9wj8-w7r4": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-mpg7-vg3p-wc3m": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-p4w4-63wp-74wq": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-p96f-8xj2-g85p": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-q375-c72j-q2hj": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-qm2x-gh7j-rqqf": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-qv2w-fc3h-pm27": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-rgjp-p5j7-w36x": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-wpwg-r92p-fjjh": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    },
+    {
+      "GHSA-xm6h-2993-3ch9": {
+        "active": true,
+        "expiry": "2027-03-31",
+        "notes": "Corrigé seulement dans tar 8, dont l'API a changé : electron-builder et node-gyp ne le prennent pas encore."
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Qualité
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: lint, commande: npm run lint && npm run format:check }
+          - { nom: types, commande: npm run types }
+          - { nom: tests, commande: npm run test:coverage }
+          - { nom: parcours, commande: xvfb-run -a npm run test:e2e }
+          - { nom: dependances, commande: npm run audit:deps }
+    name: ${{ matrix.nom }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Ubuntu 24.04 interdit par défaut le bac à sable de Chromium aux applications non installées.
+      - if: matrix.nom == 'parcours'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: ${{ matrix.commande }}
