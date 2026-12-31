@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Relevé de frais d'arbitrage du Comité 75 à partir d'IHand (application non officielle)",
   "author": "Léo Anesi",
+  "license": "MIT",
   "private": true,
   "main": "dist/main.cjs",
   "scripts": {

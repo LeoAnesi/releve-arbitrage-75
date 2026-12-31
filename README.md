@@ -48,3 +48,7 @@ npm run replique       # puis : IHAND_URL=http://127.0.0.1:4599 npm start (demo 
 
 - **IHand** : l'application s'arrête avec un message plutôt que de produire un relevé incomplet. Adapter `electron/ihand-pages.ts`.
 - **Formulaire du Comité** : remplacer `assets/releve-vierge.xlsx`, puis revoir les adresses de cellules dans `electron/excel.ts` et la page de `electron/page-pdf.ts`.
+
+## Licence
+
+Code sous licence [MIT](LICENSE). Le logo et le formulaire du Comité 75 (`assets/logo.jpg`, `assets/releve-vierge.xlsx`) n'en font pas partie : ils restent la propriété du Comité.
