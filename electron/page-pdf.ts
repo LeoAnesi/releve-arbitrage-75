@@ -1,7 +1,7 @@
 import { total } from '../shared/montants';
 import { dateFr, libellePeriode } from '../shared/periode';
 import type { LigneReleve } from '../shared/types';
-import { titreJoues, titreNonJoues, type ContenuReleve } from './contenu';
+import { type ContenuReleve, titreJoues, titreNonJoues } from './contenu';
 
 const echapper = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const euros = (n: number) => `${n.toFixed(2).replace('.', ',')} €`;
@@ -10,6 +10,7 @@ const euros = (n: number) => `${n.toFixed(2).replace('.', ',')} €`;
 function section(classe: string, titre: string, lignes: LigneReleve[]): string {
   const e = echapper;
   if (!lignes.length) return '';
+
   return `<tr class="${classe}"><th colspan="7">${e(titre)}</th></tr>${lignes
     .map(
       (
@@ -23,6 +24,7 @@ function section(classe: string, titre: string, lignes: LigneReleve[]): string {
 /** Le relevé en HTML A4, fidèle au formulaire du Comité 75. Sert à l'aperçu et au PDF. */
 export function pageReleve(c: ContenuReleve, logo: string, signature: string | null): string {
   const e = echapper;
+
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Relevé de frais d'arbitrage</title><style>
 @page { size: A4; margin: 10mm 9mm; }
 * { box-sizing: border-box; }

@@ -6,11 +6,9 @@
   @if (session.arbitre(); as arbitre) {
     <div class="compte">
       <span
-        >{{ arbitre.nom }}
-        @if (arbitre.club) {
-          <span class="doux">, {{ arbitre.club }}</span>
-        }
-      </span>
+        >{{ arbitre.nom
+        }}<span class="doux">{{ arbitre.club ? ', ' + arbitre.club : '' }}</span></span
+      >
       <button matButton (click)="deconnecter()" [disabled]="session.occupe()">
         Se déconnecter
       </button>

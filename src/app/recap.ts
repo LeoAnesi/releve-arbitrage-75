@@ -7,13 +7,16 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { firstValueFrom } from 'rxjs';
+
+import { exiger } from '../../shared/exiger';
 import { calculerMontants, lignesDuReleve, total } from '../../shared/montants';
-import { periodePour, versIso, type Raccourci } from '../../shared/periode';
+import { periodePour, type Raccourci, versIso } from '../../shared/periode';
 import type { DemandeReleve, LigneRecap, Periode, Statut } from '../../shared/types';
 import { Apercu, type ChoixApercu } from './apercu';
-import { Session, api } from './session';
+import { api, Session } from './session';
 
 const versDate = (iso: string) => new Date(`${iso}T00:00:00`);
+const estDate = (d: Date | null): d is Date => d !== null && !isNaN(d.getTime());
 
 @Component({
   selector: 'app-recap',
@@ -36,9 +39,11 @@ export class EcranRecap {
   protected readonly raccourci = signal<Raccourci | 'libre'>('saison');
   protected readonly debut = signal<Date | null>(null);
   protected readonly fin = signal<Date | null>(null);
-  protected readonly periodeValide = computed(() => {
+  /** Période choisie ; null si les dates ne sont pas utilisables. */
+  protected readonly periode = computed<Periode | null>(() => {
     const [d, f] = [this.debut(), this.fin()];
-    return !!d && !!f && !isNaN(+d) && !isNaN(+f) && d <= f;
+
+    return estDate(d) && estDate(f) && d <= f ? { debut: versIso(d), fin: versIso(f) } : null;
   });
 
   /** Période des matchs affichés : elle ne suit pas les dates modifiées ensuite. */
@@ -51,10 +56,18 @@ export class EcranRecap {
     lignesDuReleve(this.lignes(), this.session.reglages().tarifs),
   );
   protected readonly total = computed(() => total(this.aDeclarer()));
-  protected readonly sansLieu = computed(
-    () => this.aDeclarer().filter((l) => !l.lieu.trim()).length,
-  );
-  protected readonly nonJoues = computed(() => this.aDeclarer().filter((l) => !l.joue).length);
+  protected readonly resume = computed(() => {
+    const n = this.aDeclarer().length;
+    const nonJoues = this.aDeclarer().filter((l) => !l.joue).length;
+    const matchs = `${n} ${n > 1 ? 'matchs' : 'match'} à déclarer`;
+
+    return nonJoues ? `${matchs}, dont ${nonJoues} non ${nonJoues > 1 ? 'joués' : 'joué'}` : matchs;
+  });
+  protected readonly alerteLieu = computed(() => {
+    const n = this.aDeclarer().filter((l) => !l.lieu.trim()).length;
+
+    return n ? `, dont ${n} sans lieu : vérifie aussi leur déplacement` : '';
+  });
   protected readonly declares = computed(() => this.lignes().filter((l) => l.dejaDeclare).length);
 
   constructor() {
@@ -71,8 +84,8 @@ export class EcranRecap {
   }
 
   protected async recuperer(): Promise<void> {
-    if (!this.periodeValide()) return;
-    const periode = { debut: versIso(this.debut()!), fin: versIso(this.fin()!) };
+    const periode = this.periode();
+    if (!periode) return;
     await this.session.executer('Lecture des matchs et des gymnases sur IHand…', async () => {
       this.lignes.set([]);
       this.periodeLue.set(null);
@@ -98,15 +111,13 @@ export class EcranRecap {
   }
 
   protected async voirApercu(): Promise<void> {
-    const demande: DemandeReleve = { lignes: this.aDeclarer(), periode: this.periodeLue()! };
+    const periode = exiger(this.periodeLue(), "Récupère d'abord les matchs.");
+    const demande: DemandeReleve = { lignes: this.aDeclarer(), periode };
     let html = '';
-    if (
-      !(await this.session.executer(
-        'Préparation du document…',
-        async () => void (html = await api.apercu(demande)),
-      ))
-    )
-      return;
+    const pret = await this.session.executer('Préparation du document…', async () => {
+      html = await api.apercu(demande);
+    });
+    if (!pret) return;
     const ref = this.dialogue.open<Apercu, string, ChoixApercu>(Apercu, {
       data: html,
       width: '900px',

@@ -1,9 +1,10 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+
 import { libellePeriode } from '../../shared/periode';
 import type { ReleveEnregistre } from '../../shared/types';
-import { Session, api } from './session';
+import { api, Session } from './session';
 
 @Component({
   selector: 'app-releves',

@@ -56,6 +56,7 @@ export function matchsArbitres(
   maintenant: string,
 ): Omit<Match, 'lieu'>[] {
   if (fiches.some((f) => !f.section)) throw new Error(SITE_CHANGE);
+
   return fiches
     .filter((f) => f.section === 'passées' && /^fonction arbitre$/i.test(f.fonction))
     .map((f) => {
@@ -66,6 +67,7 @@ export function matchsArbitres(
       const heure = `${h.padStart(2, '0')}:${min}`;
       const rencontre = f.equipes.join(' - ');
       const id = f.id && /^\d+$/.test(f.id) ? f.id : `${date} ${heure} ${rencontre}`;
+
       return { id, rencontre, competition: f.competition, date, heure };
     })
     .filter(
@@ -78,6 +80,7 @@ export function matchsArbitres(
 /** Nombre annoncé à côté de « Désignations passées » ; null si le titre est absent. */
 export function nombrePassees(texte: string): number | null {
   const n = /Désignations passées\s+(\d+)/i.exec(texte)?.[1];
+
   return n === undefined ? null : Number(n);
 }
 
@@ -91,6 +94,7 @@ export function lireArbitre(texte: string): Arbitre | null {
   const nom = [...mots.filter(estNom), ...mots.filter((x) => !estNom(x))]
     .join(' ')
     .toLocaleUpperCase('fr');
+
   return { nom, compte: m[2], club: m[3].trim() };
 }
 
@@ -112,5 +116,6 @@ export function nommerLieu(salle: string): string {
       (_, avant: string, l: string) => avant + l.toLocaleUpperCase('fr'),
     )
     .replace(/ (De|Du|Des|La|Le|Les|Et)(?= )/g, (m) => m.toLowerCase());
+
   return !joli || DEJA_QUALIFIE.test(joli) ? joli : `Gymnase ${joli}`;
 }

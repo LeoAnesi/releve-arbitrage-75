@@ -1,14 +1,15 @@
 import { BrowserWindow, session, type Session } from 'electron';
+
 import { versHeure, versIso } from '../shared/periode';
 import type { Arbitre, Match, Periode } from '../shared/types';
 import {
-  SCRIPT_FICHES,
+  type FicheBrute,
   lireArbitre,
   lireSalle,
   matchsArbitres,
   nombrePassees,
   nommerLieu,
-  type FicheBrute,
+  SCRIPT_FICHES,
 } from './ihand-pages';
 
 const DELAI_PAGE = 30_000;
@@ -44,6 +45,7 @@ export class IHand {
     f.webContents.on('will-navigate', (e) => {
       if (new URL(e.url).origin !== new URL(this.base).origin) e.preventDefault();
     });
+
     return (this.fenetre = f);
   }
 
@@ -62,6 +64,7 @@ export class IHand {
     } finally {
       clearTimeout(minuteur);
     }
+
     return this.texte();
   }
 
@@ -108,6 +111,7 @@ export class IHand {
     const arbitre = await this.arbitreConnecte();
     if (!arbitre)
       throw new Error('Connexion refusée par IHand. Vérifie ton identifiant et ton mot de passe.');
+
     return arbitre;
   }
 
@@ -129,6 +133,7 @@ export class IHand {
     const matchs: Match[] = [];
     for (const m of matchsArbitres(fiches, periode, `${versIso(d)} ${versHeure(d)}`))
       matchs.push({ ...m, lieu: await this.lieu(m.id) });
+
     return matchs;
   }
 
@@ -139,6 +144,7 @@ export class IHand {
     if (connu) return connu;
     const lieu = nommerLieu(lireSalle(await this.ouvrir(`?file=matchs&id=${id}`).catch(() => '')));
     if (lieu) this.lieux.set(id, lieu);
+
     return lieu;
   }
 

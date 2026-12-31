@@ -6,11 +6,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTabsModule } from '@angular/material/tabs';
+
 import type { Arbitre } from '../../shared/types';
-import { EcranReglages } from './reglages';
 import { EcranRecap } from './recap';
+import { EcranReglages } from './reglages';
 import { EcranReleves } from './releves';
-import { Session, api } from './session';
+import { api, Session } from './session';
 
 @Component({
   selector: 'app-root',
@@ -60,6 +61,7 @@ export class App {
         memoriser: this.memoriser(),
       });
       this.motDePasse.set('');
+
       return arbitre;
     });
   }

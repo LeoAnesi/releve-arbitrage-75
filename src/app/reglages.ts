@@ -4,9 +4,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+
 import { saisonDe } from '../../shared/periode';
+import type { Tarifs } from '../../shared/types';
 import { ChoixSignature } from './choix-signature';
-import { Session, api } from './session';
+import { api, Session } from './session';
+
+const estMontant = (n: number | null): n is number => n !== null && n >= 0;
 
 @Component({
   selector: 'app-reglages',
@@ -46,7 +50,7 @@ import { Session, api } from './session';
           <input matInput name="nonJoue" type="number" min="0" [(ngModel)]="nonJoue" />
           <span matTextSuffix>&nbsp;€</span>
         </mat-form-field>
-        <button matButton="filled" [disabled]="session.occupe() || !valide()">Enregistrer</button>
+        <button matButton="filled" [disabled]="session.occupe() || !tarifs()">Enregistrer</button>
       </form>
       <p class="doux">IHand ne donne ici que les matchs de la saison en cours.</p>
     </section>
@@ -105,18 +109,24 @@ export class EcranReglages {
     this.session.reglages().tarifs.deplacement,
   );
   protected readonly nonJoue = signal<number | null>(this.session.reglages().tarifs.nonJoue);
-  protected readonly valide = computed(() =>
-    [this.indemnite(), this.deplacement(), this.nonJoue()].every((n) => n !== null && n >= 0),
-  );
+  /** Tarifs saisis ; null si l'un d'eux manque ou est négatif. */
+  protected readonly tarifs = computed<Tarifs | null>(() => {
+    const [indemnite, deplacement, nonJoue] = [
+      this.indemnite(),
+      this.deplacement(),
+      this.nonJoue(),
+    ];
+
+    return estMontant(indemnite) && estMontant(deplacement) && estMontant(nonJoue)
+      ? { indemnite, deplacement, nonJoue }
+      : null;
+  });
 
   protected enregistrer(): void {
+    const tarifs = this.tarifs();
+    if (!tarifs) return;
     void this.session.executer('', async () => {
       const saison = this.saison();
-      const tarifs = {
-        indemnite: this.indemnite()!,
-        deplacement: this.deplacement()!,
-        nonJoue: this.nonJoue()!,
-      };
       const reglages = { saison: saison === 'auto' ? null : saison, tarifs };
       await api.enregistrerReglages(reglages);
       this.session.reglages.set(reglages);

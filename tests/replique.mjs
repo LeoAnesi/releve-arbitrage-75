@@ -10,6 +10,7 @@ const deux = (n) => String(n).padStart(2, '0');
 const jour = (decalage) => {
   const d = new Date();
   d.setDate(d.getDate() + decalage);
+
   return `${deux(d.getDate())}/${deux(d.getMonth() + 1)}/${d.getFullYear()}`;
 };
 
@@ -72,6 +73,21 @@ export const MATCHS = [
   },
 ];
 
+const lireCookie = (req) => /sid=(\w+)/.exec(req.headers.cookie ?? '')?.[1];
+
+async function lireCorps(req) {
+  let corps = '';
+  for await (const c of req) corps += c;
+
+  return corps;
+}
+
+function identifiantsValides(corps) {
+  const f = new URLSearchParams(corps);
+
+  return f.get('entered_login') === 'demo' && f.get('entered_password') === 'demo';
+}
+
 export function demarrer(port = 0) {
   const sessions = new Set();
   const vues = [];
@@ -88,24 +104,22 @@ ${connecte ? '<div>Connecté: Alix MODELE [1234567] -CLUB FICTIF</div>' : ''}${c
 <li><div class="labelfonction">Arbitre</div><div class="moi">MODELE ALIX<div class="right"><a href="index.php?file=compte&page=frais_new&id=${m.id}&etat=Juge"><img></a></div></div></li></ul></div>`;
   const section = (s) => {
     const l = MATCHS.filter((m) => m.section === s);
+
     return `<div class="bandeau">Désignations ${s} <span>${l.length}</span></div><div class="match_table">${l.map(fiche).join('')}</div>`;
   };
   const serveur = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     const p = url.searchParams;
     vues.push(url.search);
-    const cookie = /sid=(\w+)/.exec(req.headers.cookie ?? '')?.[1];
-    let corps = '';
-    for await (const c of req) corps += c;
+    const cookie = lireCookie(req);
+    const corps = await lireCorps(req);
     const envoyer = (html, entetes = {}) =>
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', ...entetes }).end(html);
-    if (req.method === 'POST') {
-      const f = new URLSearchParams(corps);
-      if (f.get('entered_login') === 'demo' && f.get('entered_password') === 'demo') {
-        const sid = Math.random().toString(36).slice(2);
-        sessions.add(sid);
-        return envoyer(page('<p>Accueil</p>'), { 'set-cookie': `sid=${sid}; Path=/` });
-      }
+    if (req.method === 'POST' && identifiantsValides(corps)) {
+      const sid = Math.random().toString(36).slice(2);
+      sessions.add(sid);
+
+      return envoyer(page('<p>Accueil</p>'), { 'set-cookie': `sid=${sid}; Path=/` });
     }
     if (!sessions.has(cookie)) {
       return envoyer(
@@ -118,14 +132,17 @@ Mot de passe: <input type="password" name="entered_password" id="entered_passwor
     }
     if (p.get('file') === 'matchs' && p.get('id')) {
       const m = MATCHS.find((x) => String(x.id) === p.get('id'));
+
       return envoyer(
         page(
           `<div>INFORMATION MATCH<br>Match : ${m.eq.join('-')}<br><br>Salle : ${m.salle}<br><br>75005 PARIS 5e</div>`,
         ),
       );
     }
+
     return envoyer(page(section('futures') + section('passées')));
   });
+
   return new Promise((r) =>
     serveur.listen(port, '127.0.0.1', () =>
       r({

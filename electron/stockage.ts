@@ -1,7 +1,8 @@
 import { app, safeStorage } from 'electron';
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { REGLAGES_PAR_DEFAUT, type Reglages, type ReleveEnregistre } from '../shared/types';
+
+import { type Reglages, REGLAGES_PAR_DEFAUT, type ReleveEnregistre } from '../shared/types';
 
 interface Compte {
   releves: ReleveEnregistre[];
@@ -31,6 +32,7 @@ function lire(): Donnees {
   } catch {
     // Un fichier abîmé est mis de côté, pas écrasé : il contient l'historique des relevés.
     renameSync(chemin(), `${chemin()}.abime-${Date.now()}`);
+
     return vide;
   }
 }
@@ -48,8 +50,10 @@ export function chiffrementDisponible(): boolean {
   if (!app.isPackaged && process.env['CHIFFREMENT_FACTICE']) {
     // Tests automatiques sous Linux seulement.
     safeStorage.setUsePlainTextEncryption(true);
+
     return true;
   }
+
   return (
     safeStorage.isEncryptionAvailable() &&
     (process.platform !== 'linux' || safeStorage.getSelectedStorageBackend() !== 'basic_text')
@@ -72,6 +76,7 @@ const compteDe = (d: Donnees, id: string): Compte => (d.comptes[id] ??= { releve
 export const stockage = {
   connexion(): { identifiant: string; motDePasse: string } | null {
     const c = dechiffrer(lire().connexion);
+
     return c ? (JSON.parse(c) as { identifiant: string; motDePasse: string }) : null;
   },
   memoriserConnexion(c: { identifiant: string; motDePasse: string } | null): void {
@@ -83,6 +88,7 @@ export const stockage = {
   /** Complète les réglages enregistrés par une version qui ne connaissait pas tous les tarifs. */
   reglages(): Reglages {
     const { saison, tarifs } = lire().reglages;
+
     return { saison, tarifs: { ...REGLAGES_PAR_DEFAUT.tarifs, ...tarifs } };
   },
   definirReglages: (r: Reglages) => modifier((d) => (d.reglages = r)),

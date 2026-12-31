@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { Session, api } from './session';
+
+import { exiger } from '../../shared/exiger';
+import { api, Session } from './session';
 import { detourer } from './signature-image';
 
 const LARGEUR_MAX = 1000;
@@ -13,7 +15,10 @@ async function versPng(fichier: File): Promise<string> {
   const toile = document.createElement('canvas');
   toile.width = Math.max(1, Math.round(image.width * echelle));
   toile.height = Math.max(1, Math.round(image.height * echelle));
-  const ctx = toile.getContext('2d', { willReadFrequently: true })!;
+  const ctx = exiger(
+    toile.getContext('2d', { willReadFrequently: true }),
+    "L'image n'a pas pu être préparée.",
+  );
   ctx.drawImage(image, 0, 0, toile.width, toile.height);
   const pixels = ctx.getImageData(0, 0, toile.width, toile.height);
   const cadre = detourer(pixels);
@@ -21,6 +26,7 @@ async function versPng(fichier: File): Promise<string> {
   toile.width = cadre.w;
   toile.height = cadre.h;
   ctx.putImageData(pixels, -cadre.x, -cadre.y);
+
   return toile.toDataURL('image/png');
 }
 

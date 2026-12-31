@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
+
 import type { Api } from '../shared/types';
 
 const NOMS: Record<keyof Api, true> = {
@@ -20,6 +21,7 @@ const NOMS: Record<keyof Api, true> = {
 const appeler = (nom: string) => async (argument?: unknown) => {
   const r = (await ipcRenderer.invoke(nom, argument)) as { valeur?: unknown; erreur?: string };
   if (r.erreur) throw new Error(r.erreur);
+
   return r.valeur;
 };
 

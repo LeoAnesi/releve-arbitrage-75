@@ -1,6 +1,7 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
+
 import { saisonDe } from '../../shared/periode';
-import { REGLAGES_PAR_DEFAUT, type Api, type Arbitre, type Reglages } from '../../shared/types';
+import { type Api, type Arbitre, type Reglages, REGLAGES_PAR_DEFAUT } from '../../shared/types';
 
 declare global {
   interface Window {
@@ -35,9 +36,11 @@ export class Session {
     try {
       await action();
       if (this.message()?.texte === texte) this.message.set(null);
+
       return true;
     } catch (e) {
       this.message.set({ texte: e instanceof Error ? e.message : String(e), erreur: true });
+
       return false;
     } finally {
       this.occupe.set(false);

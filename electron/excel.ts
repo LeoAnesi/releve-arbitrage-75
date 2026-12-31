@@ -1,9 +1,11 @@
-import { DOMParser, XMLSerializer, type Document, type Element } from '@xmldom/xmldom';
+import { type Document, DOMParser, type Element, XMLSerializer } from '@xmldom/xmldom';
 import JSZip from 'jszip';
+
+import { exiger } from '../shared/exiger';
 import { total } from '../shared/montants';
 import { dateFr, libellePeriode } from '../shared/periode';
 import type { LigneReleve } from '../shared/types';
-import { titreJoues, titreNonJoues, type ContenuReleve } from './contenu';
+import { type ContenuReleve, titreJoues, titreNonJoues } from './contenu';
 
 /*
  * Remplit le formulaire vierge du Comité 75 (assets/releve-vierge.xlsx) en ne touchant que
@@ -29,6 +31,12 @@ const decaler = (ref: string, avant: number, n: number) =>
     (_, c: string, l: string) => c + (Number(l) >= avant ? Number(l) + n : l),
   );
 
+const attribut = (e: Element, nom: string) =>
+  exiger(e.getAttribute(nom), `Attribut « ${nom} » absent du formulaire.`);
+
+/** Première ligne d'une référence : « B31:H31 » → 31. */
+const ligneDe = (ref: string) => Number(ref.split(':')[0].replace(/\D+/, ''));
+
 class Feuille {
   constructor(private readonly doc: Document) {}
 
@@ -36,18 +44,25 @@ class Feuille {
     return Array.from(this.doc.getElementsByTagNameNS(NS, 'row'));
   }
 
+  private ligne(numero: number): Element {
+    const ligne = this.lignes().find((r) => r.getAttribute('r') === String(numero));
+
+    return exiger(ligne, `Ligne ${numero} absente du formulaire.`);
+  }
+
   private cellule(ref: string): Element {
-    const ligne = this.lignes().find((r) => r.getAttribute('r') === ref.replace(/\D+/, ''));
-    const c =
-      ligne &&
-      Array.from(ligne.getElementsByTagNameNS(NS, 'c')).find((x) => x.getAttribute('r') === ref);
-    if (!c) throw new Error(`Cellule ${ref} absente du formulaire.`);
-    return c;
+    const cellules = Array.from(this.ligne(ligneDe(ref)).getElementsByTagNameNS(NS, 'c'));
+
+    return exiger(
+      cellules.find((c) => c.getAttribute('r') === ref),
+      `Cellule ${ref} absente du formulaire.`,
+    );
   }
 
   private element(nom: string, texte: string): Element {
     const e = this.doc.createElementNS(NS, nom);
     e.appendChild(this.doc.createTextNode(texte));
+
     return e;
   }
 
@@ -56,6 +71,7 @@ class Feuille {
     const c = this.vider(this.cellule(ref));
     if (typeof valeur === 'number') {
       c.appendChild(this.element('v', String(valeur)));
+
       return;
     }
     c.setAttribute('t', 'inlineStr');
@@ -73,38 +89,44 @@ class Feuille {
   private vider(c: Element): Element {
     while (c.firstChild) c.removeChild(c.firstChild);
     c.removeAttribute('t');
+
     return c;
   }
 
   /** Insère sous la ligne `apres` n lignes vides qui reprennent le style de la ligne `modele`. */
   inserer(apres: number, n: number, modele: number): void {
-    const trouver = (l: number) => this.lignes().find((r) => r.getAttribute('r') === String(l))!;
-    const source = trouver(modele);
-    const precedente = trouver(apres);
+    const source = this.ligne(modele);
+    const precedente = this.ligne(apres);
     this.decalerApres(apres, n);
     const suivante = precedente.nextSibling;
     for (let i = 1; i <= n; i++) {
       const copie = source.cloneNode(true) as Element;
       copie.setAttribute('r', String(apres + i));
       for (const c of Array.from(copie.getElementsByTagNameNS(NS, 'c'))) {
-        this.vider(c).setAttribute('r', c.getAttribute('r')!.replace(/\d+/, String(apres + i)));
+        this.vider(c).setAttribute('r', attribut(c, 'r').replace(/\d+/, String(apres + i)));
       }
-      precedente.parentNode!.insertBefore(copie, suivante);
+      this.donnees().insertBefore(copie, suivante);
     }
   }
 
   /** Supprime n lignes à partir de `premiere`, avec leurs fusions, et remonte la suite. */
   supprimer(premiere: number, n: number): void {
     const supprimee = (l: number) => l >= premiere && l < premiere + n;
-    for (const r of this.lignes())
-      if (supprimee(Number(r.getAttribute('r')))) r.parentNode!.removeChild(r);
+    for (const r of this.lignes()) {
+      if (supprimee(Number(attribut(r, 'r')))) this.donnees().removeChild(r);
+    }
+    const fusions = this.doc.getElementsByTagNameNS(NS, 'mergeCells')[0];
     // Toutes les fusions du tableau tiennent sur une seule ligne.
-    for (const m of this.fusions())
-      if (supprimee(Number(/\d+/.exec(m.getAttribute('ref')!)![0]))) m.parentNode!.removeChild(m);
-    this.doc
-      .getElementsByTagNameNS(NS, 'mergeCells')[0]
-      .setAttribute('count', String(this.fusions().length));
+    for (const m of this.fusions()) {
+      if (supprimee(ligneDe(attribut(m, 'ref')))) fusions.removeChild(m);
+    }
+    fusions.setAttribute('count', String(this.fusions().length));
     this.decalerApres(premiere + n - 1, -n);
+  }
+
+  /** L'élément qui contient toutes les lignes. */
+  private donnees(): Element {
+    return this.doc.getElementsByTagNameNS(NS, 'sheetData')[0];
   }
 
   private fusions(): Element[] {
@@ -117,11 +139,13 @@ class Feuille {
       const l = Number(r.getAttribute('r'));
       if (l <= ligne) continue;
       r.setAttribute('r', String(l + n));
-      for (const c of Array.from(r.getElementsByTagNameNS(NS, 'c')))
-        c.setAttribute('r', decaler(c.getAttribute('r')!, ligne + 1, n));
+      for (const c of Array.from(r.getElementsByTagNameNS(NS, 'c'))) {
+        c.setAttribute('r', decaler(attribut(c, 'r'), ligne + 1, n));
+      }
     }
-    for (const m of this.fusions())
-      m.setAttribute('ref', decaler(m.getAttribute('ref')!, ligne + 1, n));
+    for (const m of this.fusions()) {
+      m.setAttribute('ref', decaler(attribut(m, 'ref'), ligne + 1, n));
+    }
   }
 }
 
@@ -130,7 +154,8 @@ export async function genererExcel(
   contenu: ContenuReleve,
 ): Promise<Uint8Array> {
   const zip = await JSZip.loadAsync(vierge);
-  const doc = new DOMParser().parseFromString(await zip.file(FEUILLE)!.async('string'), 'text/xml');
+  const feuille = exiger(zip.file(FEUILLE), 'Feuille absente du formulaire.');
+  const doc = new DOMParser().parseFromString(await feuille.async('string'), 'text/xml');
   const f = new Feuille(doc);
   const { lignes, saison, tarifs } = contenu;
   const joues = lignes.filter((l) => l.joue);
@@ -170,5 +195,6 @@ export async function genererExcel(
   f.ecrire(`H${ligne + 3}`, dateFr(contenu.date));
 
   zip.file(FEUILLE, new XMLSerializer().serializeToString(doc));
+
   return zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
 }

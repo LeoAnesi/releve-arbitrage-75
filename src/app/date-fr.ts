@@ -10,6 +10,7 @@ export class DateFr extends NativeDateAdapter {
     if (!m) return this.invalid();
     const [j, mois, a] = m.slice(1).map(Number);
     const d = new Date(a, mois - 1, j);
+
     return d.getMonth() === mois - 1 && d.getDate() === j ? d : this.invalid();
   }
 

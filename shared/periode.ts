@@ -40,6 +40,7 @@ export function periodePour(raccourci: Raccourci, maintenant: Date, saison: numb
       const debut = `${saison}-09-01`;
       const dernier = `${saison + 1}-06-30`;
       const jour = versIso(maintenant);
+
       return { debut, fin: jour < debut ? debut : jour > dernier ? dernier : jour };
     }
   }
@@ -50,6 +51,7 @@ export function libellePeriode({ debut, fin }: Periode): string {
   const [af, mf] = fin.split('-').map(Number) as [number, number];
   const premier = MOIS[md - 1].charAt(0).toUpperCase() + MOIS[md - 1].slice(1);
   if (ad === af && md === mf) return `${premier} ${ad}`;
+
   return ad === af
     ? `${premier} à ${MOIS[mf - 1]} ${ad}`
     : `${premier} ${ad} à ${MOIS[mf - 1]} ${af}`;
