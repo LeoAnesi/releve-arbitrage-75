@@ -15,7 +15,8 @@
     "replique": "node tests/replique.mjs",
     "test": "vitest run --dir tests",
     "test:e2e": "npm run build && node tests/e2e.mjs",
-    "package:win": "npm run build && electron-builder --win portable --x64"
+    "package:win": "npm run build && electron-builder --win portable --x64 --publish never",
+    "package:mac": "npm run build && electron-builder --mac dmg --universal --publish never"
   },
   "build": {
     "appId": "fr.anesi.releve-arbitrage-75",
@@ -36,6 +37,16 @@
     },
     "portable": {
       "artifactName": "ReleveArbitrage75-${version}.exe"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icone.png",
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "artifactName": "ReleveArbitrage75-${version}.dmg"
     }
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 # Relevé Arbitrage 75
 
-Application Windows qui lit tes matchs arbitrés sur IHand et remplit le relevé de frais du Comité 75, en PDF (signé si tu veux) et en Excel. Application non officielle.
+Application Windows et Mac qui lit tes matchs arbitrés sur IHand et remplit le relevé de frais du Comité 75, en PDF (signé si tu veux) et en Excel. Application non officielle.
 
 ## Démarrer
 
@@ -8,9 +8,17 @@ Application Windows qui lit tes matchs arbitrés sur IHand et remplit le relevé
 npm install
 npm start              # ouvre l'application (sous WSL, il faut WSLg)
 npm run package:win    # crée release/ReleveArbitrage75-1.0.0.exe, sans installation
+npm run package:mac    # sur un Mac seulement : crée release/ReleveArbitrage75-1.0.0.dmg
 ```
 
-L'exécutable n'est pas signé. Au premier lancement, Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires*, puis *Exécuter quand même*.
+L'application n'est pas signée. Au premier lancement, Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires*, puis *Exécuter quand même*. Sur Mac, l'ouvrir une fois, puis *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*.
+
+## Publier
+
+GitHub Actions fabrique le `.exe` et le `.dmg` (`.github/workflows/release.yml`) :
+
+- **Pour essayer** : onglet *Actions* > *Fabriquer les applications* > *Run workflow*. Les fichiers sont joints à l'exécution.
+- **Pour publier** : pousser un tag identique à la version de `package.json` (`git tag v1.0.0 && git push origin v1.0.0`). Un brouillon de release est créé avec les liens de téléchargement ; il reste à le relire et à cliquer sur *Publish release*.
 
 ## Règles appliquées
 
@@ -24,7 +32,7 @@ L'exécutable n'est pas signé. Au premier lancement, Windows affiche « Windows
 
 ## Données
 
-Tout reste sur l'ordinateur, dans `%APPDATA%\Relevé Arbitrage 75\donnees.json`, séparé par compte IHand. Mot de passe (si « Rester connecté ») et signature sont chiffrés par Windows (DPAPI). L'application ne communique qu'avec IHand.
+Tout reste sur l'ordinateur, dans `%APPDATA%\Relevé Arbitrage 75\donnees.json` (Mac : `~/Library/Application Support/Relevé Arbitrage 75/donnees.json`), séparé par compte IHand. Mot de passe (si « Rester connecté ») et signature sont chiffrés par le système (DPAPI sous Windows, Trousseau sur Mac). L'application ne communique qu'avec IHand.
 
 ## Organisation
 

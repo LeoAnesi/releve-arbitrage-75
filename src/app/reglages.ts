@@ -48,7 +48,7 @@ import { Session, api } from './session';
       @if (session.signature(); as image) {
         <img [src]="image" alt="Ta signature" />
       }
-      <p class="doux">Une photo ou un scan sur papier blanc suffit : le fond est retiré. L'image reste sur cet ordinateur, chiffrée par Windows.</p>
+      <p class="doux">Une photo ou un scan sur papier blanc suffit : le fond est retiré. L'image reste sur cet ordinateur, chiffrée par le système.</p>
       <div class="actions">
         <app-choix-signature />
         @if (session.signature()) {

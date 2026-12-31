@@ -40,7 +40,7 @@
     </mat-form-field>
     @if (session.chiffrement()) {
       <mat-checkbox name="memoriser" [(ngModel)]="memoriser">Rester connecté sur cet ordinateur</mat-checkbox>
-      <p class="doux">Ton mot de passe est alors gardé ici, chiffré par Windows.</p>
+      <p class="doux">Ton mot de passe est alors gardé ici, chiffré par le système.</p>
     }
     <button matButton="filled" [disabled]="session.occupe() || !identifiant().trim() || !motDePasse()">Se connecter</button>
   </form>
