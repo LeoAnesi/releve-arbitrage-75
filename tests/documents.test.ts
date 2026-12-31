@@ -1,9 +1,11 @@
 import JSZip from 'jszip';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+
+import type { ContenuReleve } from '../electron/contenu';
 import { genererExcel } from '../electron/excel';
 import { pageReleve } from '../electron/page-pdf';
-import type { ContenuReleve } from '../electron/contenu';
+import { exiger } from '../shared/exiger';
 
 const contenu = (n: number, non = 0): ContenuReleve => ({
   arbitre: 'MODELE ALIX',
@@ -24,10 +26,14 @@ const contenu = (n: number, non = 0): ContenuReleve => ({
 });
 const vierge = readFileSync('assets/releve-vierge.xlsx');
 
+const FEUILLE = 'xl/worksheets/sheet1.xml';
+const lireFeuille = (zip: JSZip) => exiger(zip.file(FEUILLE), FEUILLE).async('string');
+
 async function feuille(n: number, non = 0) {
   const x = await genererExcel(vierge, contenu(n, non));
   if (process.env['SORTIE']) writeFileSync(`${process.env['SORTIE']}/releve-${n}-${non}.xlsx`, x);
-  return (await JSZip.loadAsync(x)).file('xl/worksheets/sheet1.xml')!.async('string');
+
+  return lireFeuille(await JSZip.loadAsync(x));
 }
 
 describe('Excel', () => {
@@ -42,6 +48,9 @@ describe('Excel', () => {
     ])
       expect(xml).toContain(t);
     expect(xml).toMatch(/<c r="D19"[^>]*><v>46341<\/v>/);
+    expect(xml).toContain(`<v>${(18 * 60 + 30) / 1440}</v>`);
+    expect(xml).toMatch(/<c r="B19"[^>]* t="inlineStr"[^>]*><is><t>EQUIPE 1/);
+    expect(xml).toMatch(/<c r="G19"(?![^>]* t=)[^>]*><v>50<\/v>/);
   });
   it.each([
     // joués, non joués, ligne du total, montant, lignes de titre
@@ -80,6 +89,26 @@ describe('Excel', () => {
       expect(xml).toContain(`<mergeCells count="${fusions.length}">`);
     },
   );
+  it.each([
+    ['sans feuille', (zip: JSZip) => zip.remove(FEUILLE), 'Feuille absente du formulaire.'],
+    [
+      'sans la cellule du nom',
+      /<c r="D15"[^>]*?(\/>|>.*?<\/c>)/,
+      'Cellule D15 absente du formulaire.',
+    ],
+    ['sans la ligne du nom', /<row [^>]*?r="15".*?<\/row>/s, 'Ligne 15 absente du formulaire.'],
+  ])('refuse un formulaire %s', async (_, retirer, message) => {
+    const zip = await JSZip.loadAsync(vierge);
+    if (retirer instanceof RegExp) {
+      const xml = await lireFeuille(zip);
+      expect(xml).toMatch(retirer);
+      zip.file(FEUILLE, xml.replace(retirer, ''));
+    } else {
+      retirer(zip);
+    }
+    const abime = await zip.generateAsync({ type: 'uint8array' });
+    await expect(genererExcel(abime, contenu(1))).rejects.toThrow(message);
+  });
   it('est livré avec un formulaire sans données personnelles', async () => {
     const zip = await JSZip.loadAsync(vierge);
     const tout = (
@@ -94,6 +123,23 @@ describe('Excel', () => {
 });
 
 describe('page PDF', () => {
+  it('écrit chaque match dans sa section', () => {
+    const c = contenu(1, 1);
+    c.lignes[0].montant = 47.5;
+    const html = pageReleve(c, 'data:logo', null);
+    expect(html).toContain('SAISON 2026/2027');
+    expect(html).toContain('EQUIPE 1 &#38; &#60;CO&#62; - VISITEUR');
+    const lignes = [...html.matchAll(/<tr[^>]*>.*?<\/tr>/gs)].map(([tr]) =>
+      tr.replace(/\s*<[^>]+>\s*/g, '|').replace(/\|+/g, '|'),
+    );
+    expect(lignes.slice(1)).toEqual([
+      '|ARBITRE SENIOR - Indemnité d&#39;arbitrage 40€ + indemnité déplacement 10€|',
+      '|EQUIPE 1 &#38; &#60;CO&#62; - VISITEUR|+16 ANS MASCULINS|15/11/2026|18:30|Gymnase Poliveau|47,50 €|',
+      '|RENCONTRES NON JOUÉES TOUTES CATÉGORIES - Indemnité 10€|',
+      '|EQUIPE 2 &#38; &#60;CO&#62; - VISITEUR|+16 ANS MASCULINS|15/11/2026|18:30|Gymnase Poliveau|10,00 €|',
+    ]);
+    expect(html).toMatch(/<tr class="senior">.*<tr class="nonjoues">/s);
+  });
   it('ne montre que les sections et les lignes utiles', () => {
     const page = (n: number, non: number) => pageReleve(contenu(n, non), 'data:logo', null);
     expect(page(2, 0)).not.toMatch(/NON JOUÉES|SUIVIS|<tr><td><\/td>/);

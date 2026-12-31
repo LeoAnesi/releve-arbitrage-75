@@ -1,10 +1,11 @@
 /* Parcours complet dans la vraie application, sur la réplique d'IHand. */
+import electron from 'electron';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import electron from 'electron';
 import { _electron } from 'playwright-core';
+
 import { demarrer } from './replique.mjs';
 
 const ihand = await demarrer();
@@ -31,6 +32,7 @@ async function lancer() {
   page.setDefaultTimeout(20_000);
   page.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text()));
   page.on('pageerror', (e) => console.log('ERREUR PAGE', e.message));
+
   return { app, page };
 }
 /** L'affichage suit l'action à l'image suivante : on laisse un court délai. */
@@ -105,6 +107,7 @@ try {
     x.bezierCurveTo(180, 20, 230, 300, 280, 150);
     x.bezierCurveTo(330, 60, 340, 260, 480, 120);
     x.stroke();
+
     return c.toDataURL('image/jpeg').split(',')[1];
   });
   const image = join(dossier, 'signature.jpg');
